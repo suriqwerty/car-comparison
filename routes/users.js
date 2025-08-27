@@ -7,10 +7,11 @@ const { isAuthenticated } = require('../middleware/auth');
 router.get('/profile', isAuthenticated, async (req, res) => {
     try {
         const user = await User.findById(req.session.user.id);
+        console.log('User data:', user);
         res.render('profile', {
             title: 'User Profile',
             user: req.session.user,
-            userData: user
+            userData: usere
         });
     } catch (error) {
         console.error('Profile error:', error);

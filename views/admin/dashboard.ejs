@@ -1,178 +1,244 @@
-<!-- Admin CSS includes (Bootstrap only) -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<%- include('../partials/header') %>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/admin.css">
 
-<!-- Welcome Section -->
-<div class="card mb-4">
-	<div class="card-header">
-		<h3 class="mb-0">
-			<i class="fas fa-tachometer-alt me-2"></i>
-			Admin Dashboard
-		</h3>
-	</div>
-	<div class="card-body">
-		<p class="lead mb-0">Welcome to the administrative control panel. Manage users, cars, and monitor system statistics.</p>
-	</div>
-</div>
+<style>
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
 
-<!-- Statistics Cards -->
-<div class="row mb-4">
-	<div class="col-md-6 mb-3">
-		<div class="stats-card">
-			<div class="stats-number"><%= userCount %></div>
-			<div class="stats-label">Total Users</div>
-		</div>
-	</div>
-	<div class="col-md-6 mb-3">
-		<div class="stats-card" style="background: var(--bs-success);">
-			<div class="stats-number"><%= carCount %></div>
-			<div class="stats-label">Total Cars</div>
-		</div>
-	</div>
-</div>
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
 
-<!-- Quick Actions -->
-<div class="row mb-4">
-	<div class="col-md-6 mb-3">
-		<div class="card h-100">
-			<div class="card-header">
-				<h5 class="mb-0">
-					<i class="fas fa-users me-2"></i>
-					User Management
-				</h5>
-			</div>
-			<div class="card-body text-center">
-				<i class="fas fa-users fa-3x text-primary mb-3"></i>
-				<p class="text-muted">Manage user accounts, roles, and permissions.</p>
-				<div class="d-grid gap-2">
-					<a href="/admin/users" class="btn btn-primary">
-						<i class="fas fa-list me-2"></i>
-						View All Users
-					</a>
-					<a href="/admin/users/new" class="btn btn-outline-primary">
-						<i class="fas fa-user-plus me-2"></i>
-						Add New User
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
-	
-	<div class="col-md-6 mb-3">
-		<div class="card h-100">
-			<div class="card-header">
-				<h5 class="mb-0">
-					<i class="fas fa-car me-2"></i>
-					Car Management
-				</h5>
-			</div>
-			<div class="card-body text-center">
-				<i class="fas fa-car fa-3x text-success mb-3"></i>
-				<p class="text-muted">Add, edit, and manage car listings and specifications.</p>
-				<div class="d-grid gap-2">
-					<a href="/admin/cars" class="btn btn-success">
-						<i class="fas fa-list me-2"></i>
-						View All Cars
-					</a>
-					<a href="/admin/cars/new" class="btn btn-outline-success">
-						<i class="fas fa-plus me-2"></i>
-						Add New Car
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
 
-<!-- System Information -->
-<div class="card">
-	<div class="card-header">
-		<h5 class="mb-0">
-			<i class="fas fa-info-circle me-2"></i>
-			System Information
-		</h5>
-	</div>
-	<div class="card-body">
-		<div class="row">
-			<div class="col-md-6">
-				<h6 class="text-primary mb-3">
-					<i class="fas fa-server me-2"></i>
-					Application Details
-				</h6>
-				<ul class="list-unstyled">
-					<li class="mb-2">
-						<strong>Platform:</strong> Node.js with Express
-					</li>
-					<li class="mb-2">
-						<strong>Database:</strong> MongoDB with Mongoose
-					</li>
-					<li class="mb-2">
-						<strong>View Engine:</strong> EJS Templates
-					</li>
-					<li class="mb-2">
-						<strong>Authentication:</strong> Session-based with bcrypt
-					</li>
-				</ul>
-			</div>
-			<div class="col-md-6">
-				<h6 class="text-success mb-3">
-					<i class="fas fa-shield-alt me-2"></i>
-					Security Features
-				</h6>
-				<ul class="list-unstyled">
-					<li class="mb-2">
-						<strong>Password Hashing:</strong> bcrypt with salt rounds
-					</li>
-					<li class="mb-2">
-						<strong>Session Management:</strong> Secure session handling
-					</li>
-					<li class="mb-2">
-						<strong>Role-based Access:</strong> Admin and User roles
-					</li>
-					<li class="mb-2">
-						<strong>Input Validation:</strong> Server-side validation
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
-</div>
+    .ring-crimson-red { --tw-ring-color: #B22222; }
 
-<!-- Quick Actions -->
-<div class="card mt-4">
-	<div class="card-header">
-		<h5 class="mb-0">
-			<i class="fas fa-clock me-2"></i>
-			Quick Actions
-		</h5>
-	</div>
-	<div class="card-body">
-		<div class="row">
-			<div class="col-md-3 mb-3">
-				<a href="/admin/users/new" class="btn btn-outline-primary w-100">
-					<i class="fas fa-user-plus fa-2x mb-2 d-block"></i>
-					Create User
-				</a>
-			</div>
-			<div class="col-md-3 mb-3">
-				<a href="/admin/cars/new" class="btn btn-outline-success w-100">
-					<i class="fas fa-car fa-2x mb-2 d-block"></i>
-					Add Car
-				</a>
-			</div>
-			<div class="col-md-3 mb-3">
-				<a href="/dashboard" class="btn btn-outline-info w-100">
-					<i class="fas fa-eye fa-2x mb-2 d-block"></i>
-					View Site
-				</a>
-			</div>
-			<div class="col-md-3 mb-3">
-				<a href="/logout" class="btn btn-outline-danger w-100">
-					<i class="fas fa-sign-out-alt fa-2x mb-2 d-block"></i>
-					Logout
-				</a>
-			</div>
-		</div>
-	</div>
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #e1e1e1, #ffffff); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #e1e1e1); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .stats-card, .action-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stats-card:hover, .action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+</style>
+
+<div class="container mx-auto px-4 py-12 bg-pure-white font-montserrat">
+    <!-- Welcome Section -->
+    <div class="bg-light-gray rounded-2xl shadow-lg mb-6">
+        <div class="p-4 border-b border-metallic-silver">
+            <h3 class="text-2xl font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-tachometer-alt mr-2 text-crimson-red"></i>
+                Admin Dashboard
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-lg text-metallic-silver mb-0">
+                Welcome to the administrative control panel. Manage users, cars, and monitor system statistics.
+            </p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="stats-card bg-gradient-white-dark rounded-2xl shadow-lg p-6 text-center">
+            <div class="text-4xl font-orbitron font-bold text-dark-accent"><%= userCount %></div>
+            <div class="text-sm text-metallic-silver">Total Users</div>
+        </div>
+        <div class="stats-card bg-gradient-red-white rounded-2xl shadow-lg p-6 text-center">
+            <div class="text-4xl font-orbitron font-bold text-dark-accent"><%= carCount %></div>
+            <div class="text-sm text-metallic-silver">Total Cars</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="action-card bg-light-gray rounded-2xl shadow-lg h-full">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-users mr-2 text-crimson-red"></i>
+                    User Management
+                </h5>
+            </div>
+            <div class="p-6 text-center">
+                <i class="fas fa-users fa-3x text-crimson-red mb-3"></i>
+                <p class="text-metallic-silver mb-4">Manage user accounts, roles, and permissions.</p>
+                <div class="flex flex-col gap-2">
+                    <a href="/admin/users" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-white-dark">
+                        <i class="fas fa-list mr-2"></i>
+                        View All Users
+                    </a>
+                    <a href="/admin/users/new" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Add New User
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="action-card bg-light-gray rounded-2xl shadow-lg h-full">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-car mr-2 text-crimson-red"></i>
+                    Car Management
+                </h5>
+            </div>
+            <div class="p-6 text-center">
+                <i class="fas fa-car fa-3x text-crimson-red mb-3"></i>
+                <p class="text-metallic-silver mb-4">Add, edit, and manage car listings and specifications.</p>
+                <div class="flex flex-col gap-2">
+                    <a href="/admin/cars" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-list mr-2"></i>
+                        View All Cars
+                    </a>
+                    <a href="/admin/cars/new" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-plus mr-2"></i>
+                        Add New Car
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Information -->
+    <div class="bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-info-circle mr-2 text-crimson-red"></i>
+                System Information
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3">
+                        <i class="fas fa-server mr-2"></i>
+                        Application Details
+                    </h6>
+                    <ul class="list-none">
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Platform:</strong> Node.js with Express
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Database:</strong> MongoDB with Mongoose
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">View Engine:</strong> EJS Templates
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Authentication:</strong> Session-based with bcrypt
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Security Features
+                    </h6>
+                    <ul class="list-none">
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Password Hashing:</strong> bcrypt with salt rounds
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Session Management:</strong> Secure session handling
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Role-based Access:</strong> Admin and User roles
+                        </li>
+                        <li class="mb-2 text-metallic-silver">
+                            <strong class="text-dark-accent">Input Validation:</strong> Server-side validation
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-6 bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-clock mr-2 text-crimson-red"></i>
+                Quick Actions
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <a href="/admin/users/new" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-user-plus fa-2x mb-2 block"></i>
+                        Create User
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/admin/cars/new" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-car fa-2x mb-2 block"></i>
+                        Add Car
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/dashboard" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-eye fa-2x mb-2 block"></i>
+                        View Site
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/logout" class="btn-premium block w-full p-4 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-sign-out-alt fa-2x mb-2 block"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

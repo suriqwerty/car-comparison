@@ -1,210 +1,291 @@
 <%- include('partials/header') %>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1><i class="fas fa-user"></i> My Profile</h1>
-            <a href="/dashboard" class="btn btn-outline-primary">
-                <i class="fas fa-arrow-left"></i> Back to Dashboard
-            </a>
-        </div>
-    </div>
-</div>
+<style>
+   .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
 
-<div class="row">
-    <!-- Profile Information -->
-    <div class="col-md-6 mb-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-user-edit"></i> Edit Profile Information</h5>
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #e1e1e1, #ffffff); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #e1e1e1); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .profile-card, .stats-card, .tips-card, .action-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile-card:hover, .stats-card:hover, .tips-card:hover, .action-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Input Focus Effect */
+    .input-premium:focus, .input-premium[readonly] {
+        outline: none;
+        border-color: #B22222;
+        box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.2);
+    }
+</style>
+
+<div class="container mx-auto px-4 py-12 bg-pure-white font-montserrat">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-orbitron font-bold text-dark-accent">
+            <i class="fas fa-user mr-2 text-crimson-red"></i> 
+            My Profile
+        </h1>
+        <a href="/dashboard" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Profile Information -->
+        <div class="profile-card bg-light-gray rounded-2xl shadow-lg">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-user-edit mr-2 text-crimson-red"></i> 
+                    Edit Profile Information
+                </h5>
             </div>
-            <div class="card-body">
+            <div class="p-6">
                 <form action="/users/profile?_method=PUT" method="POST" id="profileForm">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="username" name="username" 
-                               value="<%= userData.username %>" required>
-                        <div class="form-text">Your unique username for login</div>
+                    <div class="mb-4">
+                        <label for="username" class="block text-sm text-dark-accent mb-1">Username <span class="text-crimson-red">*</span></label>
+                        <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                               id="username" name="username" value="<%= userData.username %>" required>
+                        <div class="text-xs text-metallic-silver mt-1">Your unique username for login</div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                        <input type="email" class="form-control" id="email" name="email" 
-                               value="<%= userData.email %>" required>
-                        <div class="form-text">Your email address</div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm text-dark-accent mb-1">Email <span class="text-crimson-red">*</span></label>
+                        <input type="email" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                               id="email" name="email" value="<%= userData.email %>" required>
+                        <div class="text-xs text-metallic-silver mt-1">Your email address</div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Role</label>
-                        <input type="text" class="form-control" value="<%= userData.role %>" readonly>
-                        <div class="form-text">Your role in the system (cannot be changed)</div>
+                    <div class="mb-4">
+                        <label class="block text-sm text-dark-accent mb-1">Role</label>
+                        <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver" 
+                               value="<%= userData.role %>" readonly>
+                        <div class="text-xs text-metallic-silver mt-1">Your role in the system (cannot be changed)</div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Member Since</label>
-                        <input type="text" class="form-control" 
+                    <div class="mb-4">
+                        <label class="block text-sm text-dark-accent mb-1">Member Since</label>
+                        <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver" 
                                value="<%= new Date(userData.created_at).toLocaleDateString() %>" readonly>
-                        <div class="form-text">Date when you joined the platform</div>
+                        <div class="text-xs text-metallic-silver mt-1">Date when you joined the platform</div>
                     </div>
-                    
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Update Profile
+                    <button type="submit" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-save mr-2"></i> Update Profile
                     </button>
                 </form>
             </div>
         </div>
-    </div>
-    
-    <!-- Change Password -->
-    <div class="col-md-6 mb-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-lock"></i> Change Password</h5>
+
+        <!-- Change Password -->
+        <div class="profile-card bg-light-gray rounded-2xl shadow-lg">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-lock mr-2 text-crimson-red"></i> 
+                    Change Password
+                </h5>
             </div>
-            <div class="card-body">
+            <div class="p-6">
                 <form action="/users/password?_method=PUT" method="POST" id="passwordForm">
-                    <div class="mb-3">
-                        <label for="current_password" class="form-label">Current Password <span class="text-danger">*</span></label>
-                        <input type="password" class="form-control" id="current_password" name="current_password" required>
-                        <div class="form-text">Enter your current password to verify</div>
+                    <div class="mb-4">
+                        <label for="current_password" class="block text-sm text-dark-accent mb-1">Current Password <span class="text-crimson-red">*</span></label>
+                        <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                               id="current_password" name="current_password" required>
+                        <div class="text-xs text-metallic-silver mt-1">Enter your current password to verify</div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="new_password" class="form-label">New Password <span class="text-danger">*</span></label>
-                        <input type="password" class="form-control" id="new_password" name="new_password" 
-                               required minlength="6">
-                        <div class="form-text">Password must be at least 6 characters long</div>
+                    <div class="mb-4">
+                        <label for="new_password" class="block text-sm text-dark-accent mb-1">New Password <span class="text-crimson-red">*</span></label>
+                        <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                               id="new_password" name="new_password" required minlength="6">
+                        <div class="text-xs text-metallic-silver mt-1">Password must be at least 6 characters long</div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="confirm_password" class="form-label">Confirm New Password <span class="text-danger">*</span></label>
-                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
-                        <div class="form-text">Please confirm your new password</div>
+                    <div class="mb-4">
+                        <label for="confirm_password" class="block text-sm text-dark-accent mb-1">Confirm New Password <span class="text-crimson-red">*</span></label>
+                        <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                               id="confirm_password" name="confirm_password" required>
+                        <div class="text-xs text-metallic-silver mt-1">Please confirm your new password</div>
                     </div>
-                    
-                    <button type="submit" class="btn btn-warning">
-                        <i class="fas fa-key"></i> Change Password
+                    <button type="submit" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-key mr-2"></i> Change Password
                     </button>
                 </form>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Account Statistics -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Account Statistics</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-3 text-center mb-3">
-                        <div class="border rounded p-3">
-                            <i class="fas fa-calendar-alt fa-2x text-primary mb-2"></i>
-                            <h4 class="text-primary">
-                                <%= Math.floor((new Date() - new Date(userData.created_at)) / (1000 * 60 * 60 * 24)) %>
-                            </h4>
-                            <p class="mb-0">Days as Member</p>
-                        </div>
+    <!-- Account Statistics -->
+    <div class="stats-card bg-light-gray rounded-2xl shadow-lg mb-6">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-chart-bar mr-2 text-crimson-red"></i> 
+                Account Statistics
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <div class="border border-metallic-silver rounded-lg p-4">
+                        <i class="fas fa-calendar-alt fa-2x text-crimson-red mb-2"></i>
+                        <h4 class="text-dark-accent font-montserrat font-bold">
+                            <%= Math.floor((new Date() - new Date(userData.created_at)) / (1000 * 60 * 60 * 24)) %>
+                        </h4>
+                        <p class="text-sm text-metallic-silver mb-0">Days as Member</p>
                     </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <div class="border rounded p-3">
-                            <i class="fas fa-user-shield fa-2x text-success mb-2"></i>
-                            <h4 class="text-success"><%= userData.role %></h4>
-                            <p class="mb-0">Account Type</p>
-                        </div>
+                </div>
+                <div class="text-center">
+                    <div class="border border-metallic-silver rounded-lg p-4">
+                        <i class="fas fa-user-shield fa-2x text-crimson-red mb-2"></i>
+                        <h4 class="text-dark-accent font-montserrat font-bold"><%= userData.role %></h4>
+                        <p class="text-sm text-metallic-silver mb-0">Account Type</p>
                     </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <div class="border rounded p-3">
-                            <i class="fas fa-clock fa-2x text-info mb-2"></i>
-                            <h4 class="text-info">
-                                <%= new Date(userData.created_at).toLocaleDateString() %>
-                            </h4>
-                            <p class="mb-0">Join Date</p>
-                        </div>
+                </div>
+                <div class="text-center">
+                    <div class="border border-metallic-silver rounded-lg p-4">
+                        <i class="fas fa-clock fa-2x text-crimson-red mb-2"></i>
+                        <h4 class="text-dark-accent font-montserrat font-bold">
+                            <%= new Date(userData.created_at).toLocaleDateString() %>
+                        </h4>
+                        <p class="text-sm text-metallic-silver mb-0">Join Date</p>
                     </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <div class="border rounded p-3">
-                            <i class="fas fa-check-circle fa-2x text-warning mb-2"></i>
-                            <h4 class="text-warning">Active</h4>
-                            <p class="mb-0">Account Status</p>
-                        </div>
+                </div>
+                <div class="text-center">
+                    <div class="border border-metallic-silver rounded-lg p-4">
+                        <i class="fas fa-check-circle fa-2x text-crimson-red mb-2"></i>
+                        <h4 class="text-dark-accent font-montserrat font-bold">Active</h4>
+                        <p class="text-sm text-metallic-silver mb-0">Account Status</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Security Tips -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Security Tips</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h6><i class="fas fa-lock text-success"></i> Password Security</h6>
-                        <ul class="list-unstyled">
-                            <li><i class="fas fa-check text-success"></i> Use at least 6 characters</li>
-                            <li><i class="fas fa-check text-success"></i> Include numbers and symbols</li>
-                            <li><i class="fas fa-check text-success"></i> Don't share with others</li>
-                            <li><i class="fas fa-check text-success"></i> Change regularly</li>
-                        </ul>
-                    </div>
-                    <div class="col-md-6">
-                        <h6><i class="fas fa-user-shield text-info"></i> Account Protection</h6>
-                        <ul class="list-unstyled">
-                            <li><i class="fas fa-check text-success"></i> Keep login credentials private</li>
-                            <li><i class="fas fa-check text-success"></i> Logout from shared devices</li>
-                            <li><i class="fas fa-check text-success"></i> Report suspicious activity</li>
-                            <li><i class="fas fa-check text-success"></i> Use strong passwords</li>
-                        </ul>
-                    </div>
+    <!-- Security Tips -->
+    <div class="tips-card bg-light-gray rounded-2xl shadow-lg mb-6">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-shield-alt mr-2 text-crimson-red"></i> 
+                Security Tips
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">
+                        <i class="fas fa-lock mr-1 text-crimson-red"></i> Password Security
+                    </h6>
+                    <ul class="list-none text-metallic-silver text-sm">
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Use at least 6 characters</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Include numbers and symbols</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Don't share with others</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Change regularly</li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">
+                        <i class="fas fa-user-shield mr-1 text-crimson-red"></i> Account Protection
+                    </h6>
+                    <ul class="list-none text-metallic-silver text-sm">
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Keep login credentials private</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Logout from shared devices</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Report suspicious activity</li>
+                        <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Use strong passwords</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Quick Actions -->
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="/dashboard" class="btn btn-outline-primary btn-lg w-100">
-                            <i class="fas fa-home fa-2x mb-2 d-block"></i>
-                            Dashboard
-                        </a>
-                    </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="/cars" class="btn btn-outline-success btn-lg w-100">
-                            <i class="fas fa-car fa-2x mb-2 d-block"></i>
-                            Browse Cars
-                        </a>
-                    </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="/compare" class="btn btn-outline-info btn-lg w-100">
-                            <i class="fas fa-balance-scale fa-2x mb-2 d-block"></i>
-                            Compare Cars
-                        </a>
-                    </div>
-                    <div class="col-md-3 text-center mb-3">
-                        <a href="/logout" class="btn btn-outline-danger btn-lg w-100">
-                            <i class="fas fa-sign-out-alt fa-2x mb-2 d-block"></i>
-                            Logout
-                        </a>
-                    </div>
+    <!-- Quick Actions -->
+    <div class="action-card bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-bolt mr-2 text-crimson-red"></i> 
+                Quick Actions
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <a href="/dashboard" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-home fa-2x mb-2 block"></i>
+                        Dashboard
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/cars" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-car fa-2x mb-2 block"></i>
+                        Browse Cars
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/compare" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-balance-scale fa-2x mb-2 block"></i>
+                        Compare Cars
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/logout" class="btn-premium block w-full p-4 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-sign-out-alt fa-2x mb-2 block"></i>
+                        Logout
+                    </a>
                 </div>
             </div>
         </div>

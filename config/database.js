@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
 
 // MongoDB connection string
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/car-comparison';
@@ -25,13 +27,11 @@ db.once('open', async () => {
         const adminExists = await User.findOne({ role: 'admin' });
         
         if (!adminExists) {
-            const bcrypt = require('bcryptjs');
-            const hashedPassword = await bcrypt.hash('admin123', 10);
             
             await User.create({
                 username: 'admin',
                 email: 'admin@carcomparison.com',
-                password: hashedPassword,
+                password: 'admin123',
                 role: 'admin'
             });
             

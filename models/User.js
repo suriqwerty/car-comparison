@@ -57,11 +57,6 @@ userSchema.statics.findByEmail = function(email) {
     return this.findOne({ email });
 };
 
-// Static method to find by ID
-userSchema.statics.findById = function(id) {
-    return this.findById(id);
-};
-
 // Static method to get all users
 userSchema.statics.getAllUsers = function() {
     return this.find({}).sort({ createdAt: -1 });

@@ -1,12 +1,203 @@
-<div class="row mb-4">
-    <div class="col-12">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+
+<style>
+.bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
+
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #e1e1e1, #ffffff); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #e1e1e1); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Header Hover Effect */
+    .header-card {
+        transition: box-shadow 0.3s ease;
+    }
+    .header-card:hover {
+        box-shadow: 0 4px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Profile Avatar */
+    .profile-avatar {
+        background: linear-gradient(90deg, #B22222, #F5F6F5);
+        color: #FFFFFF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+        display: none;
+    }
+    @media (max-width: 768px) {
+        .mobile-menu-toggle {
+            display: block;
+        }
+        .nav-menu {
+            display: none;
+        }
+        .nav-menu.active {
+            display: block;
+        }
+    }
+</style>
+
+<header class="header-card bg-soft-white bg-opacity-70 backdrop-blur-md rounded-2xl shadow-lg mb-6 font-montserrat">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="/admin/dashboard" class="flex items-center text-dark-accent">
+                    <i class="fas fa-car text-2xl text-crimson-red mr-2"></i>
+                    <span class="text-xl font-orbitron font-bold">CarComparison</span>
+                </a>
+            </div>
+
+            <!-- Navigation (Desktop) -->
+            <nav class="nav-menu hidden md:flex items-center space-x-6">
+                <a href="/admin/dashboard" class="text-dark-accent hover:text-crimson-red transition-colors duration-300 font-semibold">
+                    <i class="fas fa-tachometer-alt mr-1"></i> Dashboard
+                </a>
+                <a href="/admin/cars" class="text-dark-accent hover:text-crimson-red transition-colors duration-300 font-semibold">
+                    <i class="fas fa-car mr-1"></i> Manage Cars
+                </a>
+                <a href="/admin/users" class="text-dark-accent hover:text-crimson-red transition-colors duration-300 font-semibold">
+                    <i class="fas fa-users mr-1"></i> Manage Users
+                </a>
+            </nav>
+
+            <!-- User Profile and Logout -->
+            <a href="/user/profile" class="block text-dark-accent hover:text-crimson-red transition-colors duration-300">
+            <div class="flex items-center space-x-4">
+                <div class="relative group">
+                    <div class="profile-avatar w-8 h-8 text-sm">
+                        <%= typeof user !== 'undefined' ? user.username.charAt(0).toUpperCase() : 'U' %>
+                    </div>
+                    <div class="absolute hidden group-hover:block bg-light-gray rounded-lg shadow-lg mt-2 right-0 w-48">
+                        <div class="p-4 text-sm text-dark-accent">
+                            <p class="font-semibold"><%= typeof user !== 'undefined' ? user.username : 'User' %></p>
+                            <p class="text-metallic-silver text-xs"><%= typeof user !== 'undefined' ? user.email : 'user@example.com' %></p>
+                            <hr class="border-metallic-silver my-2">
+                                <i class="fas fa-user-cog mr-1"></i> Profile
+                                <form action="/logout" method="POST" class="mt-2">
+                                    <button type="submit" class="w-full text-left text-dark-accent hover:text-crimson-red transition-colors duration-300">
+                                        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle md:hidden text-dark-accent hover:text-crimson-red focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </a>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="nav-menu md:hidden mt-4 hidden">
+            <div class="flex flex-col space-y-2">
+                <a href="/admin/dashboard" class="btn-premium px-4 py-2 text-sm text-dark-accent font-semibold rounded-full">
+                    <i class="fas fa-tachometer-alt mr-1"></i> Dashboard
+                </a>
+                <a href="/admin/cars" class="btn-premium px-4 py-2 text-sm text-dark-accent font-semibold rounded-full">
+                    <i class="fas fa-car mr-1"></i> Manage Cars
+                </a>
+                <a href="/admin/users" class="btn-premium px-4 py-2 text-sm text-dark-accent font-semibold rounded-full">
+                    <i class="fas fa-users mr-1"></i> Manage Users
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="container mx-auto px-4 py-3">
+        <nav aria-label="breadcrumb" class="bg-light-gray bg-opacity-70 backdrop-blur-md rounded-2xl px-5 py-3 shadow-lg">
+            <ol class="flex items-center space-x-3 text-sm font-montserrat">
+                <li>
+                    <a href="/dashboard" class="flex items-center text-metallic-silver hover:text-crimson-red transition-colors duration-300">
+                        <i class="fas fa-home mr-2 text-metallic-silver"></i>
+                        Home
+                    </a>
+                </li>
                 <% if (typeof title !== 'undefined') { %>
-                <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
+                <li class="flex items-center text-metallic-silver">
+                    <span class="mx-2 text-metallic-silver">/</span>
+                    <span class="font-orbitron font-bold text-dark-accent hover:text-crimson-red transition-colors duration-300">
+                        <%= title %>
+                    </span>
+                </li>
                 <% } %>
             </ol>
         </nav>
     </div>
-</div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileMenu = document.querySelector('.nav-menu.md\\:hidden');
+
+    if (mobileMenuToggle && mobileMenu) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+    }
+});
+</script>

@@ -1,245 +1,398 @@
 <%- include('partials/header') %>
-<link rel="stylesheet" href="/css/style.css">
 
-<!-- Welcome Section -->
-<div class="card mb-4">
-    <div class="card-header">
-        <h3 class="mb-0">
-            <i class="fas fa-home me-2"></i>
-            Welcome, <%= user.username %>!
-        </h3>
-    </div>
-    <div class="card-body">
-        <p class="lead mb-0">Discover and compare cars to find your perfect match. Use the filters below to narrow down your search.</p>
-    </div>
-</div>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 
-<!-- Quick Stats -->
-<div class="row mb-4">
-    <div class="col-md-3 mb-3">
-        <div class="stats-card">
-            <div class="stats-number"><%= cars.length %></div>
-            <div class="stats-label">Total Cars</div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="stats-card" style="background: linear-gradient(135deg, #10b981, #059669);">
-            <div class="stats-number"><%= brands.length %></div>
-            <div class="stats-label">Brands</div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="stats-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
-            <div class="stats-number"><%= fuelTypes.length %></div>
-            <div class="stats-label">Fuel Types</div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="stats-card" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
-            <div class="stats-number">4</div>
-            <div class="stats-label">Max Compare</div>
-        </div>
-    </div>
-</div>
+<style>
+    /* Custom Colors for White Premium Theme (Apple-like vibe) */
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
 
-<!-- Filters Section -->
-<div class="filters-section">
-    <h4 class="mb-3">
-        <i class="fas fa-filter me-2"></i>
-        Filter Cars
-    </h4>
-    <form action="/cars" method="GET" class="filter-row">
-        <div class="mb-3">
-            <label for="brand" class="form-label">Brand</label>
-            <select class="form-select" id="brand" name="brand">
-                <option value="">All Brands</option>
-                <% brands.forEach(function(brand) { %>
-                    <option value="<%= brand %>"><%= brand %></option>
-                <% }); %>
-            </select>
-        </div>
-        
-        <div class="mb-3">
-            <label for="fuel_type" class="form-label">Fuel Type</label>
-            <select class="form-select" id="fuel_type" name="fuel_type">
-                <option value="">All Fuel Types</option>
-                <% fuelTypes.forEach(function(fuelType) { %>
-                    <option value="<%= fuelType %>"><%= fuelType %></option>
-                <% }); %>
-            </select>
-        </div>
-        
-        <div class="mb-3">
-            <label for="search" class="form-label">Search</label>
-            <input type="text" class="form-control" id="search" name="search" placeholder="Search cars...">
-        </div>
-        
-        <div class="mb-3">
-            <label class="form-label">&nbsp;</label>
-            <button type="submit" class="btn btn-primary w-100">
-                <i class="fas fa-search me-2"></i>
-                Apply Filters
-            </button>
-        </div>
-    </form>
-</div>
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
 
-<!-- Featured Cars -->
-<div class="card">
-    <div class="card-header">
-        <h4 class="mb-0">
-            <i class="fas fa-star me-2"></i>
-            Featured Cars
-        </h4>
-    </div>
-    <div class="card-body">
-        <% if (cars.length > 0) { %>
-            <div class="car-grid">
-                <% cars.slice(0, 6).forEach(function(car) { %>
-                    <div class="car-card">
-                        <div class="car-image">
-                            <% if (car.image_url) { %>
-                                <img src="<%= car.image_url %>" alt="<%= car.name %>" class="w-100 h-100">
-                            <% } else { %>
-                                <div class="d-flex align-items-center justify-content-center h-100">
-                                    <i class="fas fa-car fa-3x text-muted"></i>
-                                </div>
-                            <% } %>
-                        </div>
-                        <div class="car-details">
-                            <div class="car-brand"><%= car.brand %></div>
-                            <div class="car-name"><%= car.name %></div>
-                            <div class="car-price">₹<%= car.on_road_price.toLocaleString() %></div>
-                            
-                            <div class="car-specs">
-                                <div class="spec-item">
-                                    <div class="spec-value"><%= car.power_hp %></div>
-                                    <div class="spec-label">HP</div>
-                                </div>
-                                <div class="spec-item">
-                                    <div class="spec-value"><%= car.fuel_type %></div>
-                                    <div class="spec-label">Fuel</div>
-                                </div>
-                            </div>
-                            
-                            <div class="d-flex gap-2">
-                                <a href="/cars/<%= car._id %>" class="btn btn-outline-primary btn-sm flex-fill">
-                                    <i class="fas fa-eye me-1"></i>
-                                    View Details
-                                </a>
-                                <button class="btn btn-primary btn-sm" onclick="addToComparison('<%= car._id %>')">
-                                    <i class="fas fa-plus me-1"></i>
-                                    Compare
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                <% }); %>
-            </div>
-            
-            <% if (cars.length > 6) { %>
-                <div class="text-center mt-4">
-                    <a href="/cars" class="btn btn-outline-primary btn-lg">
-                        <i class="fas fa-list me-2"></i>
-                        View All Cars
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #B22222, #F5F6F5); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #2C2C2E); }
+
+    /* Custom Scrollbar with Metallic Aesthetic */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(45deg, #D1D3D4, #2C2C2E);
+        border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F5F6F5;
+    }
+
+    /* Comparison Bar Animation */
+    .compare-bar {
+        transition: transform 0.3s ease-in-out;
+        transform: translateY(100%);
+    }
+    .compare-bar.visible {
+        transform: translateY(0);
+    }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .car-card, .stat-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .car-card:hover, .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Apple-like Gradient Overlay */
+    .gradient-overlay {
+        background: linear-gradient(135deg, rgba(245, 246, 245, 0.3), rgba(255, 255, 255, 0.1));
+    }
+</style>
+
+<div class="bg-pure-white min-h-screen text-dark-accent font-montserrat">
+    <div class="container mx-auto px-4 py-12">
+        <!-- Hero Section -->
+        <div class="relative bg-light-gray rounded-3xl p-8 mb-12 shadow-2xl overflow-hidden">
+            <div class="absolute inset-0 gradient-overlay"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-orbitron font-bold text-dark-accent leading-tight mb-3">
+                        Welcome, <span class="text-crimson-red"><%= user.username %>!</span>
+                    </h1>
+                    <p class="text-lg text-metallic-silver max-w-2xl">
+                        Accelerate your journey to the perfect car. Compare, explore, and drive your dream ride.
+                    </p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <a href="/cars" class="btn-premium inline-flex items-center px-6 py-3 text-lg font-montserrat font-bold text-dark-accent rounded-full transition-all duration-300">
+                        <i class="fas fa-tachometer-alt mr-2"></i>
+                        Start Exploring
                     </a>
                 </div>
-            <% } %>
-        <% } else { %>
-            <div class="text-center py-5">
-                <i class="fas fa-car fa-4x text-muted mb-3"></i>
-                <h5 class="text-muted">No cars available</h5>
-                <p class="text-muted">Cars will appear here once they are added by an administrator.</p>
             </div>
-        <% } %>
-    </div>
-</div>
+        </div>
 
-<!-- Quick Actions -->
-<div class="row mt-4">
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-balance-scale fa-3x text-primary mb-3"></i>
-                <h5>Compare Cars</h5>
-                <p class="text-muted">Select up to 4 cars and compare their specifications side by side.</p>
-                <a href="/compare" class="btn btn-primary">
-                    <i class="fas fa-arrow-right me-2"></i>
+        <!-- Stats Section -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card bg-light-gray p-6 rounded-2xl shadow-lg">
+                <div class="text-4xl font-orbitron font-bold text-dark-accent"><%= cars.length %></div>
+                <div class="text-sm font-montserrat text-metallic-silver mt-1">Total Cars</div>
+            </div>
+            <div class="stat-card bg-gradient-white-silver p-6 rounded-2xl shadow-lg">
+                <div class="text-4xl font-orbitron font-bold text-dark-accent"><%= brands.length %></div>
+                <div class="text-sm font-montserrat text-metallic-silver mt-1">Brands</div>
+            </div>
+            <div class="stat-card bg-gradient-white-silver p-6 rounded-2xl shadow-lg">
+                <div class="text-4xl font-orbitron font-bold text-dark-accent"><%= fuelTypes.length %></div>
+                <div class="text-sm font-montserrat text-metallic-silver mt-1">Fuel Types</div>
+            </div>
+            <div class="stat-card bg-gradient-white-silver p-6 rounded-2xl shadow-lg">
+                <div class="text-4xl font-orbitron font-bold text-dark-accent">4</div>
+                <div class="text-sm font-montserrat text-metallic-silver mt-1">Max Compare</div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="bg-light-gray rounded-2xl p-6 shadow-lg mb-12">
+            <h4 class="text-xl font-orbitron font-bold mb-4 flex items-center text-dark-accent">
+                <i class="fas fa-filter text-crimson-red mr-3"></i>
+                Refine Your Search
+            </h4>
+            <form action="/cars" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div>
+                    <label for="brand" class="block text-sm font-montserrat text-metallic-silver mb-1">Brand</label>
+                    <select class="w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:outline-none focus:ring-2 ring-crimson-red" id="brand" name="brand">
+                        <option value="">All Brands</option>
+                        <% brands.forEach(function(brand) { %>
+                            <option value="<%= brand %>"><%= brand %></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div>
+                    <label for="fuel_type" class="block text-sm font-montserrat text-metallic-silver mb-1">Fuel Type</label>
+                    <select class="w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:outline-none focus:ring-2 ring-crimson-red" id="fuel_type" name="fuel_type">
+                        <option value="">All Fuel Types</option>
+                        <% fuelTypes.forEach(function(fuelType) { %>
+                            <option value="<%= fuelType %>"><%= fuelType %></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div>
+                    <label for="search" class="block text-sm font-montserrat text-metallic-silver mb-1">Search</label>
+                    <input type="text" class="w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:outline-none focus:ring-2 ring-crimson-red" id="search" name="search" placeholder="Search cars...">
+                </div>
+                <div class="flex gap-3">
+                    <button type="submit" class="btn-premium w-full p-3 rounded-lg text-dark-accent font-montserrat font-semibold">
+                        <i class="fas fa-search mr-2"></i>
+                        Apply Filters
+                    </button>
+                    <a href="/cars" class="btn-premium w-full p-3 rounded-lg text-metallic-silver font-montserrat font-semibold text-center">
+                        Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Featured Cars Section -->
+        <div class="bg-light-gray rounded-2xl p-6 shadow-lg">
+            <h4 class="text-xl font-orbitron font-bold mb-4 flex items-center text-dark-accent">
+                <i class="fas fa-star text-crimson-red mr-3"></i>
+                Featured Cars
+            </h4>
+            <% if (cars.length > 0) { %>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <% cars.slice(0, 8).forEach(function(car) { %>
+                        <div class="car-card bg-soft-white rounded-xl overflow-hidden shadow-lg" data-car-id="<%= car._id %>">
+                            <div class="relative w-full h-48 overflow-hidden">
+                                <% if (car.image_url) { %>
+                                    <img src="<%= car.image_url %>" alt="<%= car.name %>" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                                <% } else { %>
+                                    <div class="w-full h-full flex items-center justify-center bg-light-gray">
+                                        <i class="fas fa-car fa-3x text-metallic-silver"></i>
+                                    </div>
+                                <% } %>
+                            </div>
+                            <div class="p-6">
+                                <span class="text-sm font-orbitron text-crimson-red uppercase"><%= car.brand %></span>
+                                <h5 class="text-xl font-montserrat font-bold text-dark-accent mt-1 mb-2"><%= car.name %></h5>
+                                <p class="text-2xl font-orbitron font-bold text-dark-accent mb-4">₹<%= car.on_road_price.toLocaleString() %></p>
+                                <div class="flex justify-between items-center text-center border-t border-b border-metallic-silver py-3 mb-4">
+                                    <div class="flex-1">
+                                        <div class="text-lg font-orbitron text-dark-accent"><%= car.power_hp %></div>
+                                        <div class="text-xs text-metallic-silver uppercase">HP</div>
+                                    </div>
+                                    <div class="h-8 w-px bg-metallic-silver mx-2"></div>
+                                    <div class="flex-1">
+                                        <div class="text-lg font-orbitron text-dark-accent"><%= car.fuel_type %></div>
+                                        <div class="text-xs text-metallic-silver uppercase">Fuel</div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col md:flex-row gap-3">
+                                    <a href="/cars/<%= car._id %>" class="btn-premium flex-1 text-center py-2 px-4 rounded-full text-crimson-red font-montserrat font-semibold">
+                                        <i class="fas fa-eye mr-2"></i>
+                                        Details
+                                    </a>
+                                    <button class="btn-premium flex-1 text-center py-2 px-4 rounded-full text-dark-accent font-montserrat font-semibold" onclick="addToComparison('<%= car._id %>')">
+                                        <i class="fas fa-plus mr-2"></i>
+                                        Compare
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+                <% if (cars.length > 8) { %>
+                    <div class="text-center mt-8">
+                        <a href="/cars" class="btn-premium inline-flex items-center px-8 py-3 text-lg font-montserrat font-bold text-dark-accent rounded-full">
+                            <i class="fas fa-list mr-2"></i>
+                            View All Cars
+                        </a>
+                    </div>
+                <% } %>
+            <% } else { %>
+                <div class="text-center py-12">
+                    <i class="fas fa-car fa-5x text-metallic-silver mb-6"></i>
+                    <h5 class="text-2xl font-orbitron text-dark-accent">No cars available</h5>
+                    <p class="text-metallic-silver mt-2">Cars will appear here once they are added by an administrator.</p>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- Call to Action Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-light-gray rounded-2xl p-6 text-center shadow-lg car-card">
+                <i class="fas fa-balance-scale fa-3x text-crimson-red mb-4"></i>
+                <h5 class="text-xl font-orbitron font-bold text-dark-accent">Compare Cars</h5>
+                <p class="text-metallic-silver mt-2 text-sm">Select up to 4 cars and compare their specifications side by side.</p>
+                <a href="/compare" class="btn-premium inline-block mt-4 py-2 px-6 rounded-full text-dark-accent font-montserrat font-semibold">
+                    <i class="fas fa-arrow-right mr-2"></i>
                     Start Comparing
                 </a>
             </div>
-        </div>
-    </div>
-    
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-car fa-3x text-success mb-3"></i>
-                <h5>Browse All Cars</h5>
-                <p class="text-muted">Explore our complete collection of cars with detailed information.</p>
-                <a href="/cars" class="btn btn-success">
-                    <i class="fas fa-arrow-right me-2"></i>
+            <div class="bg-light-gray rounded-2xl p-6 text-center shadow-lg car-card">
+                <i class="fas fa-car fa-3x text-crimson-red mb-4"></i>
+                <h5 class="text-xl font-orbitron font-bold text-dark-accent">Browse All Cars</h5>
+                <p class="text-metallic-silver mt-2 text-sm">Explore our complete collection of cars with detailed information.</p>
+                <a href="/cars" class="btn-premium inline-block mt-4 py-2 px-6 rounded-full text-dark-accent font-montserrat font-semibold">
+                    <i class="fas fa-arrow-right mr-2"></i>
                     Browse Cars
                 </a>
             </div>
-        </div>
-    </div>
-    
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
-            <div class="card-body text-center">
-                <i class="fas fa-sign-out-alt fa-3x text-danger mb-3"></i>
-                <h5>Logout</h5>
-                <p class="text-muted">Sign out of your account when you're done.</p>
-                <a href="/logout" class="btn btn-danger">
-                    <i class="fas fa-sign-out-alt me-2"></i>
+            <div class="bg-light-gray rounded-2xl p-6 text-center shadow-lg car-card">
+                <i class="fas fa-sign-out-alt fa-3x text-crimson-red mb-4"></i>
+                <h5 class="text-xl font-orbitron font-bold text-dark-accent">Logout</h5>
+                <p class="text-metallic-silver mt-2 text-sm">Sign out of your account when you're done.</p>
+                <a href="/logout" class="btn-premium inline-block mt-4 py-2 px-6 rounded-full text-dark-accent font-montserrat font-semibold">
+                    <i class="fas fa-sign-out-alt mr-2"></i>
                     Logout
                 </a>
+            </div>
+        </div>
+
+        <!-- Comparison Bar -->
+        <div id="comparison-bar" class="fixed bottom-0 left-0 right-0 bg-light-gray p-4 shadow-2xl border-t border-metallic-silver z-50 compare-bar">
+            <div class="container mx-auto flex flex-col sm:flex-row justify-between items-center">
+                <div class="flex-1 flex items-center overflow-x-auto gap-3 py-2 sm:py-0">
+                    <span class="text-metallic-silver font-montserrat font-semibold text-sm sm:text-base whitespace-nowrap">Compare <span id="car-count">0</span>/4 Cars:</span>
+                    <div id="comparison-car-thumbnails" class="flex gap-2"></div>
+                </div>
+                <div class="mt-3 sm:mt-0 flex-shrink-0">
+                    <a href="/compare" id="compare-now-btn" class="btn-premium px-6 py-2 rounded-full text-dark-accent font-montserrat font-bold disabled:bg-dark-accent disabled:cursor-not-allowed" style="min-width: 150px;">
+                        <i class="fas fa-balance-scale mr-2"></i>
+                        Compare Now
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-function addToComparison(carId) {
-    // Get current comparison cars from localStorage
-    let comparisonCars = JSON.parse(localStorage.getItem('comparisonCars') || '[]');
-    
-    // Check if car is already in comparison
-    if (comparisonCars.includes(carId)) {
-        alert('This car is already in your comparison list!');
-        return;
-    }
-    
-    // Check if we can add more cars (max 4)
-    if (comparisonCars.length >= 4) {
-        alert('You can only compare up to 4 cars at a time. Please remove some cars first.');
-        return;
-    }
-    
-    // Add car to comparison
-    comparisonCars.push(carId);
-    localStorage.setItem('comparisonCars', JSON.stringify(comparisonCars));
-    
-    // Show success message
-    const alertDiv = document.createElement('div');
-    alertDiv.className = 'alert alert-success alert-dismissible fade show';
-    alertDiv.innerHTML = `
-        <i class="fas fa-check-circle me-2"></i>
-        Car added to comparison list! 
-        <a href="/compare" class="alert-link">View Comparison</a>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    `;
-    
-    // Insert alert at the top of the container
-    const container = document.querySelector('.container');
-    container.insertBefore(alertDiv, container.firstChild);
-    
-    // Auto-hide after 3 seconds
-    setTimeout(() => {
-        if (alertDiv.parentNode) {
-            alertDiv.remove();
+    document.addEventListener('DOMContentLoaded', () => {
+        function updateComparisonUI() {
+            const comparisonCars = JSON.parse(localStorage.getItem('comparisonCars') || '[]');
+            const compareBar = document.getElementById('comparison-bar');
+            const carCountSpan = document.getElementById('car-count');
+            const compareBtn = document.getElementById('compare-now-btn');
+            const thumbnailsContainer = document.getElementById('comparison-car-thumbnails');
+
+            if (comparisonCars.length > 0) {
+                compareBar.classList.add('visible');
+            } else {
+                compareBar.classList.remove('visible');
+            }
+
+            carCountSpan.textContent = comparisonCars.length;
+
+            if (comparisonCars.length < 2) {
+                compareBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                compareBtn.onclick = (e) => e.preventDefault();
+            } else {
+                compareBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                compareBtn.onclick = null;
+            }
+
+            thumbnailsContainer.innerHTML = comparisonCars.map(id => `
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-crimson-red relative group">
+                    <div class="w-full h-full bg-light-gray flex items-center justify-center">
+                        <i class="fas fa-car text-xl text-metallic-silver"></i>
+                    </div>
+                    <button onclick="removeFromComparison('${id}')" class="absolute inset-0 bg-crimson-red bg-opacity-80 flex items-center justify-center text-pure-white opacity-0 transition-opacity group-hover:opacity-100">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.car-card button').forEach(button => {
+                const carId = button.closest('.car-card').dataset.carId;
+                if (comparisonCars.includes(carId)) {
+                    button.innerHTML = '<i class="fas fa-check mr-2"></i> Added';
+                    button.classList.add('bg-gradient-red-white');
+                    button.classList.remove('bg-gradient-white-dark');
+                } else {
+                    button.innerHTML = '<i class="fas fa-plus mr-2"></i> Compare';
+                    button.classList.add('bg-gradient-white-dark');
+                    button.classList.remove('bg-gradient-red-white');
+                }
+            });
         }
-    }, 3000);
-}
+
+        window.addToComparison = (carId) => {
+            let comparisonCars = JSON.parse(localStorage.getItem('comparisonCars') || '[]');
+            
+            if (comparisonCars.includes(carId)) {
+                comparisonCars = comparisonCars.filter(id => id !== carId);
+                showToast('Car removed from comparison!', 'bg-crimson-red');
+            } else {
+                if (comparisonCars.length >= 4) {
+                    showToast('You can only compare up to 4 cars!', 'bg-crimson-red');
+                    return;
+                }
+                comparisonCars.push(carId);
+                showToast('Car added to comparison!', 'bg-metallic-silver');
+            }
+            
+            localStorage.setItem('comparisonCars', JSON.stringify(comparisonCars));
+            updateComparisonUI();
+        }
+
+        window.removeFromComparison = (carId) => {
+            let comparisonCars = JSON.parse(localStorage.getItem('comparisonCars') || '[]');
+            comparisonCars = comparisonCars.filter(id => id !== carId);
+            localStorage.setItem('comparisonCars', JSON.stringify(comparisonCars));
+            updateComparisonUI();
+            showToast('Car removed from comparison!', 'bg-crimson-red');
+        }
+
+        function showToast(message, colorClass = 'bg-crimson-red') {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-20 right-8 z-50 p-4 rounded-xl text-pure-white shadow-lg transition-all transform duration-300 opacity-0 scale-95 font-montserrat ${colorClass}`;
+            toast.innerHTML = `<i class="fas fa-info-circle mr-2"></i>${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'scale-95');
+                toast.classList.add('opacity-100', 'scale-100');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'scale-100');
+                toast.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        updateComparisonUI();
+    });
 </script>

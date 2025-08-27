@@ -2,11 +2,12 @@
 
 /* Provide minimal styling for elements referenced by admin views */
 .stats-card {
-	background: var(--bs-primary);
+	background: rgb(241, 241, 241) !important;
 	color: #fff;
 	border-radius: 0.75rem;
 	padding: 1.5rem;
 	text-align: center;
+	margin: 2rem 0;
 }
 
 .stats-card .stats-number {

@@ -4,82 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Custom Colors for White Premium Theme (Apple-like vibe) */
+        .bg-pure-white { background-color: #FFFFFF; }
+        .bg-light-gray { background-color: #F5F6F5; }
+        .bg-metallic-silver { background-color: #D1D3D4; }
+        .bg-crimson-red { background-color: #B22222; }
+        .bg-dark-accent { background-color: #2C2C2E; }
+        .bg-soft-white { background-color: #FAFAFA; }
+
+        .text-pure-white { color: #FFFFFF; }
+        .text-light-gray { color: #F5F6F5; }
+        .text-metallic-silver { color: #D1D3D4; }
+        .text-crimson-red { color: #B22222; }
+        .text-dark-accent { color: #2C2C2E; }
+        .text-soft-white { color: #FAFAFA; }
+
+        .border-pure-white { border-color: #FFFFFF; }
+        .border-light-gray { border-color: #F5F6F5; }
+        .border-metallic-silver { border-color: #D1D3D4; }
+        .border-crimson-red { border-color: #B22222; }
+        .border-dark-accent { border-color: #2C2C2E; }
+        .border-soft-white { border-color: #FAFAFA; }
+
+        .ring-crimson-red { --tw-ring-color: #B22222; }
+
+        /* Custom Fonts */
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        /* Gradient Backgrounds */
+        .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #B22222); }
+        .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+        .bg-gradient-red-white { background: linear-gradient(to right, #B22222, #F5F6F5); }
+        .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #2C2C2E); }
+
+        /* Button Hover Effect with Apple-like Subtle Shine */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+            border: 1px solid #D1D3D4;
+            transition: all 0.3s ease;
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+            transition: left 0.3s ease;
+        }
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        .btn-premium:hover {
+            background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+        }
+
+        /* Card Hover Effect with Subtle Lift and Glow */
+        .login-card, .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .login-card:hover, .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+        }
+
+        /* Input Focus Effect */
+        .input-premium:focus {
+            outline: none;
+            border-color: #B22222;
+            box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.2);
+        }
+    </style>
 </head>
-<body class="login-page">
-    <div class="container">
-        <div class="row justify-content-center align-items-center min-vh-100">
-            <div class="col-md-6 col-lg-4">
-                <div class="login-card">
-                    <div class="login-header">
-                        <div class="mb-3">
-                            <i class="fas fa-car-side fa-3x text-white"></i>
+<body class="bg-pure-white font-montserrat">
+    <div class="container mx-auto px-4 py-12 flex justify-center items-center min-h-screen">
+        <div class="w-full max-w-md">
+            <!-- Login Card -->
+            <div class="login-card bg-light-gray rounded-2xl shadow-lg p-6">
+                <div class="text-center mb-6">
+                    <i class="fas fa-car-side fa-3x text-crimson-red mb-3"></i>
+                    <h2 class="text-2xl font-orbitron font-bold text-dark-accent mb-2">Welcome Back</h2>
+                    <p class="text-sm text-metallic-silver mb-0">Sign in to your account</p>
+                </div>
+                <div>
+                    <form action="/login" method="POST">
+                        <div class="mb-4">
+                            <label for="username" class="block text-sm text-dark-accent mb-1">
+                                <i class="fas fa-user mr-2 text-crimson-red"></i>Username
+                            </label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" id="username" name="username" required>
                         </div>
-                        <h2 class="mb-0">Welcome Back</h2>
-                        <p class="mb-0 opacity-75">Sign in to your account</p>
-                    </div>
-                    <div class="login-body">
-                        <form action="/login" method="POST">
-                            <div class="mb-3">
-                                <label for="username" class="form-label">
-                                    <i class="fas fa-user me-2"></i>Username
-                                </label>
-                                <input type="text" class="form-control" id="username" name="username" required>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <label for="password" class="form-label">
-                                    <i class="fas fa-lock me-2"></i>Password
-                                </label>
-                                <input type="password" class="form-control" id="password" name="password" required>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary w-100 btn-lg">
-                                <i class="fas fa-sign-in-alt me-2"></i>
-                                Sign In
-                            </button>
-                        </form>
-                        
-                        <div class="text-center mt-4">
-                            <p class="text-muted mb-0">
-                                <i class="fas fa-info-circle me-1"></i>
-                                Default admin: <strong>admin</strong> / <strong>admin123</strong>
-                            </p>
+                        <div class="mb-6">
+                            <label for="password" class="block text-sm text-dark-accent mb-1">
+                                <i class="fas fa-lock mr-2 text-crimson-red"></i>Password
+                            </label>
+                            <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" id="password" name="password" required>
                         </div>
+                        <button type="submit" class="btn-premium w-full p-3 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                        </button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <p class="text-sm text-metallic-silver mb-0">
+                            <i class="fas fa-info-circle mr-1 text-crimson-red"></i>
+                            Default admin: <strong>admin</strong> / <strong>admin123</strong>
+                        </p>
                     </div>
                 </div>
-                
-                <div class="text-center mt-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                <i class="fas fa-star text-warning me-2"></i>
-                                Features
-                            </h5>
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <i class="fas fa-car fa-2x text-primary mb-2"></i>
-                                    <p class="small mb-0">Compare Cars</p>
-                                </div>
-                                <div class="col-4">
-                                    <i class="fas fa-chart-line fa-2x text-success mb-2"></i>
-                                    <p class="small mb-0">Detailed Specs</p>
-                                </div>
-                                <div class="col-4">
-                                    <i class="fas fa-users fa-2x text-info mb-2"></i>
-                                    <p class="small mb-0">User Management</p>
-                                </div>
-                            </div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="feature-card mt-6 bg-light-gray rounded-2xl shadow-lg">
+                <div class="p-4">
+                    <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-4">
+                        <i class="fas fa-star mr-2 text-crimson-red"></i>Features
+                    </h5>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <i class="fas fa-car fa-2x text-crimson-red mb-2"></i>
+                            <p class="text-sm text-metallic-silver mb-0">Compare Cars</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-chart-line fa-2x text-crimson-red mb-2"></i>
+                            <p class="text-sm text-metallic-silver mb-0">Detailed Specs</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-users fa-2x text-crimson-red mb-2"></i>
+                            <p class="text-sm text-metallic-silver mb-0">User Management</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

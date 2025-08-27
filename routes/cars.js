@@ -42,6 +42,7 @@ router.get('/:id', isAuthenticated, async (req, res) => {
     try {
         const car = await Car.findById(req.params.id);
         if (!car) {
+            console.log('error in car detail, no car')
             req.flash('error_msg', 'Car not found');
             return res.redirect('/cars');
         }

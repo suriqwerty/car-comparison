@@ -1,138 +1,224 @@
-<!-- Admin CSS includes (Bootstrap only) -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/css/admin.css">
-
 <%- include('../partials/header') %>
 
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1>
-                <i class="fas fa-<%= typeof editUser !== 'undefined' ? 'edit' : 'user-plus' %>"></i> 
-                <%= typeof editUser !== 'undefined' ? 'Edit User' : 'Add New User' %>
-            </h1>
-            <a href="/admin/users" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left"></i> Back to Users
-            </a>
-        </div>
-    </div>
-</div>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
 
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">
-                    <i class="fas fa-user"></i> 
+<style>
+    /* Custom Colors for White Premium Theme (Apple-like vibe) */
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
+
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #D1D3D4; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #B22222); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #B22222, #F5F6F5); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #2C2C2E); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .user-card, .info-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .user-card:hover, .info-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Input Focus Effect */
+    .input-premium:focus, .select-premium:focus {
+        outline: none;
+        border-color: #B22222;
+        box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.2);
+    }
+
+    /* Badge Styling */
+    .badge-premium {
+        background: linear-gradient(90deg, #D1D3D4, #F5F6F5);
+        color: #2C2C2E;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+    }
+    .badge-premium:hover {
+        background: linear-gradient(90deg, #B22222, #F5F6F5);
+        color: #FFFFFF;
+    }
+
+    /* Role Badges */
+    .badge-user { background: linear-gradient(90deg, #4682B4, #F5F6F5); color: #FFFFFF; }
+    .badge-admin { background: linear-gradient(90deg, #B22222, #F5F6F5); color: #FFFFFF; }
+</style>
+
+<div class="container mx-auto px-4 py-12 bg-pure-white font-montserrat">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-orbitron font-bold text-dark-accent">
+            <i class="fas fa-<%= typeof editUser !== 'undefined' ? 'edit' : 'user-plus' %> mr-2 text-crimson-red"></i> 
+            <%= typeof editUser !== 'undefined' ? 'Edit User' : 'Add New User' %>
+        </h1>
+        <a href="/admin/users" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Users
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- User Form -->
+        <div class="user-card bg-light-gray rounded-2xl shadow-lg md:col-span-2">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-user mr-2 text-crimson-red"></i> 
                     <%= typeof editUser !== 'undefined' ? 'Edit User Information' : 'User Information' %>
                 </h5>
             </div>
-            <div class="card-body">
+            <div class="p-6">
                 <form action="<%= typeof editUser !== 'undefined' ? `/admin/users/${editUser.id}?_method=PUT` : '/admin/users' %>" 
                       method="POST" id="userForm">
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="username" name="username" 
-                                   value="<%= typeof editUser !== 'undefined' ? editUser.username : '' %>" 
-                                   required>
-                            <div class="form-text">Username must be unique and at least 3 characters long.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="username" class="block text-sm text-dark-accent mb-1">Username <span class="text-crimson-red">*</span></label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="username" name="username" value="<%= typeof editUser !== 'undefined' ? editUser.username : '' %>" required>
+                            <div class="text-xs text-metallic-silver mt-1">Username must be unique and at least 3 characters long.</div>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                            <input type="email" class="form-control" id="email" name="email" 
-                                   value="<%= typeof editUser !== 'undefined' ? editUser.email : '' %>" 
-                                   required>
-                            <div class="form-text">Enter a valid email address.</div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm text-dark-accent mb-1">Email <span class="text-crimson-red">*</span></label>
+                            <input type="email" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="email" name="email" value="<%= typeof editUser !== 'undefined' ? editUser.email : '' %>" required>
+                            <div class="text-xs text-metallic-silver mt-1">Enter a valid email address.</div>
                         </div>
                     </div>
-                    
+
                     <% if (typeof editUser === 'undefined') { %>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
-                            <input type="password" class="form-control" id="password" name="password" 
-                                   required minlength="6">
-                            <div class="form-text">Password must be at least 6 characters long.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="password" class="block text-sm text-dark-accent mb-1">Password <span class="text-crimson-red">*</span></label>
+                            <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="password" name="password" required minlength="6">
+                            <div class="text-xs text-metallic-silver mt-1">Password must be at least 6 characters long.</div>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="confirm_password" class="form-label">Confirm Password <span class="text-danger">*</span></label>
-                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
-                                   required>
-                            <div class="form-text">Please confirm your password.</div>
+                        <div class="mb-4">
+                            <label for="confirm_password" class="block text-sm text-dark-accent mb-1">Confirm Password <span class="text-crimson-red">*</span></label>
+                            <input type="password" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="confirm_password" name="confirm_password" required>
+                            <div class="text-xs text-metallic-silver mt-1">Please confirm your password.</div>
                         </div>
                     </div>
                     <% } %>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="role" class="form-label">Role <span class="text-danger">*</span></label>
-                            <select class="form-select" id="role" name="role" required>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="role" class="block text-sm text-dark-accent mb-1">Role <span class="text-crimson-red">*</span></label>
+                            <select class="select-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                    id="role" name="role" required>
                                 <option value="user" <%= typeof editUser !== 'undefined' && editUser.role === 'user' ? 'selected' : '' %>>User</option>
                                 <option value="admin" <%= typeof editUser !== 'undefined' && editUser.role === 'admin' ? 'selected' : '' %>>Admin</option>
                             </select>
-                            <div class="form-text">Select the user's role in the system.</div>
+                            <div class="text-xs text-metallic-silver mt-1">Select the user's role in the system.</div>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Status</label>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="active" checked disabled>
-                                <label class="form-check-label" for="active">
-                                    Active User
-                                </label>
+                        <div class="mb-4">
+                            <label class="block text-sm text-dark-accent mb-1">Status</label>
+                            <div class="flex items-center">
+                                <input type="checkbox" class="h-4 w-4 text-crimson-red border-metallic-silver focus:ring-crimson-red" 
+                                       id="active" checked disabled>
+                                <label for="active" class="ml-2 text-sm text-dark-accent">Active User</label>
                             </div>
-                            <div class="form-text">All new users are active by default.</div>
+                            <div class="text-xs text-metallic-silver mt-1">All new users are active by default.</div>
                         </div>
                     </div>
-                    
-                    <hr>
-                    
-                    <div class="d-flex justify-content-between">
-                        <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
-                            <i class="fas fa-times"></i> Cancel
+
+                    <hr class="border-metallic-silver my-4">
+
+                    <div class="flex justify-between">
+                        <button type="button" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full" onclick="history.back()">
+                            <i class="fas fa-times mr-2"></i> Cancel
                         </button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-<%= typeof editUser !== 'undefined' ? 'save' : 'plus' %>"></i> 
+                        <button type="submit" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                            <i class="fas fa-<%= typeof editUser !== 'undefined' ? 'save' : 'plus' %> mr-2"></i> 
                             <%= typeof editUser !== 'undefined' ? 'Update User' : 'Create User' %>
                         </button>
                     </div>
                 </form>
             </div>
         </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Information</h5>
+
+        <!-- Information Sidebar -->
+        <div class="info-card bg-light-gray rounded-2xl shadow-lg">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-info-circle mr-2 text-crimson-red"></i> Information
+                </h5>
             </div>
-            <div class="card-body">
-                <h6>User Roles</h6>
-                <ul class="list-unstyled">
-                    <li><span class="badge bg-primary">User</span> - Can browse and compare cars</li>
-                    <li><span class="badge bg-danger">Admin</span> - Full system access</li>
+            <div class="p-6">
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">User Roles</h6>
+                <ul class="list-none text-metallic-silver text-sm">
+                    <li class="mb-2"><span class="badge-premium badge-user px-2 py-1 text-xs rounded-full mr-1">User</span> - Can browse and compare cars</li>
+                    <li class="mb-2"><span class="badge-premium badge-admin px-2 py-1 text-xs rounded-full mr-1">Admin</span> - Full system access</li>
                 </ul>
-                
-                <hr>
-                
-                <h6>Password Requirements</h6>
-                <ul class="list-unstyled">
-                    <li><i class="fas fa-check text-success"></i> Minimum 6 characters</li>
-                    <li><i class="fas fa-check text-success"></i> Can contain letters, numbers, symbols</li>
+
+                <hr class="border-metallic-silver my-4">
+
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Password Requirements</h6>
+                <ul class="list-none text-metallic-silver text-sm">
+                    <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Minimum 6 characters</li>
+                    <li class="mb-2"><i class="fas fa-check mr-1 text-crimson-red"></i> Can contain letters, numbers, symbols</li>
                 </ul>
-                
-                <hr>
-                
-                <h6>Important Notes</h6>
-                <div class="alert alert-warning">
-                    <small>
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <strong>Username and email must be unique.</strong><br>
+
+                <hr class="border-metallic-silver my-4">
+
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Important Notes</h6>
+                <div class="bg-soft-white rounded-lg p-3">
+                    <small class="text-metallic-silver">
+                        <i class="fas fa-exclamation-triangle mr-1 text-crimson-red"></i>
+                        <strong class="text-dark-accent">Username and email must be unique.</strong><br>
                         Once created, users can change their password from their profile.
                     </small>
                 </div>

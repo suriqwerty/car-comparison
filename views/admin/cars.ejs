@@ -1,166 +1,248 @@
 <%- include('../partials/header') %>
 
-<!-- Admin CSS includes (Bootstrap only) -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/admin.css">
 
-<!-- Page Header -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1 class="mb-0">
-                <i class="fas fa-car me-2"></i> 
-                Manage Cars
-            </h1>
-            <a href="/admin/cars/new" class="btn btn-success btn-lg">
-                <i class="fas fa-plus me-2"></i> 
-                Add New Car
-            </a>
+<style>
+/* Custom Colors for White Premium Theme (Apple-like vibe) */
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
+
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #B22222, #F5F6F5); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #2C2C2E); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .car-card, .action-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .car-card:hover, .action-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Badge Styling */
+    .badge-premium {
+        background: linear-gradient(90deg, #D1D3D4, #F5F6F5);
+        color: #2C2C2E;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+    }
+    .badge-premium:hover {
+        background: linear-gradient(90deg, #B22222, #F5F6F5);
+        color: #FFFFFF;
+    }
+
+    /* Fuel Type Badges */
+    .badge-petrol { background: linear-gradient(90deg, #B22222, #F5F6F5); color: #FFFFFF; }
+    .badge-diesel { background: linear-gradient(90deg, #DAA520, #F5F6F5); color: #2C2C2E; }
+    .badge-ev { background: linear-gradient(90deg, #28A745, #F5F6F5); color: #FFFFFF; }
+
+    /* Table Hover Effect */
+    .table-row:hover {
+        background-color: #F5F6F5;
+    }
+</style>
+
+<div class="container mx-auto px-4 py-12 bg-pure-white font-montserrat">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-orbitron font-bold text-dark-accent">
+            <i class="fas fa-car mr-2 text-crimson-red"></i> 
+            Manage Cars
+        </h1>
+        <a href="/admin/cars/new" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+            <i class="fas fa-plus mr-2"></i> 
+            Add New Car
+        </a>
+    </div>
+
+    <!-- Cars Table -->
+    <div class="car-card bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-list mr-2 text-crimson-red"></i> 
+                Car List (<%= cars.length %> cars)
+            </h5>
+        </div>
+        <div class="p-6">
+            <% if (cars.length === 0) { %>
+            <div class="text-center py-8">
+                <i class="fas fa-car fa-4x text-metallic-silver mb-3"></i>
+                <h5 class="text-dark-accent font-orbitron">No cars found</h5>
+                <p class="text-metallic-silver">Start by adding your first car.</p>
+                <a href="/admin/cars/new" class="btn-premium inline-flex items-center px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                    <i class="fas fa-plus mr-2"></i> 
+                    Add First Car
+                </a>
+            </div>
+            <% } else { %>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-soft-white">
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">ID</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Image</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Brand & Model</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Year</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Price</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Power</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Fuel Type</th>
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% cars.forEach(function(car) { %>
+                        <tr class="table-row border-b border-metallic-silver">
+                            <td class="p-3 text-dark-accent font-bold">#<%= car.id %></td>
+                            <td class="p-3">
+                                <% if (car.image_url) { %>
+                                <img src="<%= car.image_url %>" alt="<%= car.name %>" 
+                                     class="rounded-lg" style="width: 60px; height: 40px; object-fit: cover;">
+                                <% } else { %>
+                                <div class="bg-soft-white flex items-center justify-center rounded-lg" 
+                                     style="width: 60px; height: 40px;">
+                                    <i class="fas fa-car text-metallic-silver"></i>
+                                </div>
+                                <% } %>
+                            </td>
+                            <td class="p-3">
+                                <div>
+                                    <strong class="text-dark-accent font-montserrat"><%= car.brand %> <%= car.name %></strong>
+                                    <br>
+                                    <small class="text-metallic-silver"><%= car.model %></small>
+                                </div>
+                            </td>
+                            <td class="p-3">
+                                <span class="badge-premium px-2 py-1 text-xs rounded-full"><%= car.year %></span>
+                            </td>
+                            <td class="p-3">
+                                <div class="text-crimson-red font-bold">₹<%= car.on_road_price.toLocaleString() %></div>
+                                <small class="text-metallic-silver">₹<%= car.price.toLocaleString() %> ex-showroom</small>
+                            </td>
+                            <td class="p-3">
+                                <span class="badge-premium px-2 py-1 text-xs rounded-full bg-gradient-red-white text-pure-white"><%= car.power_hp %> HP</span>
+                            </td>
+                            <td class="p-3">
+                                <span class="badge-premium badge-<%= car.fuel_type.toLowerCase() %> px-2 py-1 text-xs rounded-full"><%= car.fuel_type %></span>
+                            </td>
+                            <td class="p-3">
+                                <div class="flex gap-2">
+                                    <a href="/cars/<%= car.id %>" 
+                                       class="btn-premium px-3 text-xs text-crimson-red font-montserrat font-semibold rounded-lg" target="_blank">
+                                        <i class="fas fa-eye mr-1"></i> 
+                                        View
+                                    </a>
+                                    <a href="/admin/cars/<%= car.id %>/edit" 
+                                       class="btn-premium px-3 py-1 text-xs text-dark-accent font-montserrat font-semibold rounded-full">
+                                        <i class="fas fa-edit mr-1"></i> 
+                                        Edit
+                                    </a>
+                                    <form action="/admin/cars/<%= car.id %>?_method=DELETE" 
+                                          method="POST" class="inline" 
+                                          onsubmit="return confirm('Are you sure you want to delete this car?')">
+                                        <button type="submit" class="btn-premium px-3 py-1 text-xs text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                                            <i class="fas fa-trash mr-1"></i> 
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <% } %>
         </div>
     </div>
-</div>
 
-<!-- Cars Table -->
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">
-                    <i class="fas fa-list me-2"></i> 
-                    Car List (<%= cars.length %> cars)
-                </h5>
-            </div>
-            <div class="card-body">
-                <% if (cars.length === 0) { %>
-                <div class="text-center py-5">
-                    <i class="fas fa-car fa-4x text-muted mb-3"></i>
-                    <h5 class="text-muted">No cars found</h5>
-                    <p class="text-muted">Start by adding your first car.</p>
-                    <a href="/admin/cars/new" class="btn btn-primary btn-lg">
-                        <i class="fas fa-plus me-2"></i> 
-                        Add First Car
+    <!-- Quick Actions -->
+    <div class="mt-6 action-card bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-bolt mr-2 text-crimson-red"></i> 
+                Quick Actions
+            </h5>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <a href="/admin/cars/new" class="btn-premium block w-full p-4 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                        <i class="fas fa-plus fa-2x mb-2 block"></i>
+                        Add Car
                     </a>
                 </div>
-                <% } else { %>
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Image</th>
-                                <th>Brand & Model</th>
-                                <th>Year</th>
-                                <th>Price</th>
-                                <th>Power</th>
-                                <th>Fuel Type</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <% cars.forEach(function(car) { %>
-                            <tr>
-                                <td><strong>#<%= car.id %></strong></td>
-                                <td>
-                                    <% if (car.image_url) { %>
-                                    <img src="<%= car.image_url %>" alt="<%= car.name %>" 
-                                         class="img-thumbnail" style="width: 60px; height: 40px; object-fit: cover; border-radius: 0.5rem;">
-                                    <% } else { %>
-                                    <div class="bg-light d-flex align-items-center justify-content-center" 
-                                         style="width: 60px; height: 40px; border-radius: 0.5rem;">
-                                        <i class="fas fa-car text-muted"></i>
-                                    </div>
-                                    <% } %>
-                                </td>
-                                <td>
-                                    <div>
-                                        <strong><%= car.brand %> <%= car.name %></strong>
-                                        <br>
-                                        <small class="text-muted"><%= car.model %></small>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span class="badge bg-info"><%= car.year %></span>
-                                </td>
-                                <td>
-                                    <div class="text-success fw-bold">₹<%= car.on_road_price.toLocaleString() %></div>
-                                    <small class="text-muted">₹<%= car.price.toLocaleString() %> ex-showroom</small>
-                                </td>
-                                <td>
-                                    <span class="badge bg-danger"><%= car.power_hp %> HP</span>
-                                </td>
-                                <td>
-                                    <span class="badge bg-primary"><%= car.fuel_type %></span>
-                                </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="/cars/<%= car.id %>" 
-                                           class="btn btn-outline-info btn-sm" target="_blank">
-                                            <i class="fas fa-eye me-1"></i> 
-                                            View
-                                        </a>
-                                        <a href="/admin/cars/<%= car.id %>/edit" 
-                                           class="btn btn-outline-primary btn-sm">
-                                            <i class="fas fa-edit me-1"></i> 
-                                            Edit
-                                        </a>
-                                        <form action="/admin/cars/<%= car.id %>?_method=DELETE" 
-                                              method="POST" class="d-inline" 
-                                              onsubmit="return confirm('Are you sure you want to delete this car?')">
-                                            <button type="submit" class="btn btn-outline-danger btn-sm">
-                                                <i class="fas fa-trash me-1"></i> 
-                                                Delete
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                            <% }); %>
-                        </tbody>
-                    </table>
+                <div class="text-center">
+                    <a href="/admin/dashboard" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-tachometer-alt fa-2x mb-2 block"></i>
+                        Dashboard
+                    </a>
                 </div>
-                <% } %>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Quick Actions -->
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">
-                    <i class="fas fa-bolt me-2"></i> 
-                    Quick Actions
-                </h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-3 mb-3">
-                        <a href="/admin/cars/new" class="btn btn-outline-success w-100">
-                            <i class="fas fa-plus fa-2x mb-2 d-block"></i>
-                            Add Car
-                        </a>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="/admin/dashboard" class="btn btn-outline-info w-100">
-                            <i class="fas fa-tachometer-alt fa-2x mb-2 d-block"></i>
-                            Dashboard
-                        </a>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="/admin/users" class="btn btn-outline-primary w-100">
-                            <i class="fas fa-users fa-2x mb-2 d-block"></i>
-                            Manage Users
-                        </a>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="/cars" class="btn btn-outline-warning w-100">
-                            <i class="fas fa-eye fa-2x mb-2 d-block"></i>
-                            View Cars
-                        </a>
-                    </div>
+                <div class="text-center">
+                    <a href="/admin/users" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-users fa-2x mb-2 block"></i>
+                        Manage Users
+                    </a>
+                </div>
+                <div class="text-center">
+                    <a href="/cars" class="btn-premium block w-full p-4 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-eye fa-2x mb-2 block"></i>
+                        View Cars
+                    </a>
                 </div>
             </div>
         </div>

@@ -42,7 +42,7 @@ app.use((req, res, next) => {
 app.use('/', require('./routes/index'));
 app.use('/admin', require('./routes/admin'));
 app.use('/cars', require('./routes/cars'));
-app.use('/users', require('./routes/users'));
+app.use('/user', require('./routes/users'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {

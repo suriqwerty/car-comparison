@@ -1,208 +1,302 @@
 <%- include('partials/header') %>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 
-<!-- Comparison Header -->
-<div class="card mb-4">
-    <div class="card-header">
-        <h3 class="mb-0">
-            <i class="fas fa-balance-scale me-2"></i>
-            Car Comparison
-        </h3>
-    </div>
-    <div class="card-body">
-        <p class="lead mb-0">Select up to 4 cars to compare their specifications side by side.</p>
-    </div>
-</div>
+<style>
+    /* Custom Colors for White Premium Theme (Apple-like vibe) */
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
 
-<!-- Car Selection Form -->
-<div class="card mb-4">
-    <div class="card-header">
-        <h5 class="mb-0">
-            <i class="fas fa-car me-2"></i>
-            Select Cars to Compare
-        </h5>
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #B22222, #F5F6F5); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #2C2C2E); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .car-card, .stat-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .car-card:hover, .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Badge Styling */
+    .badge-premium {
+        background: linear-gradient(90deg, #D1D3D4, #F5F6F5);
+        color: #2C2C2E;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+    }
+    .badge-premium:hover {
+        background: linear-gradient(90deg, #B22222, #F5F6F5);
+        color: #FFFFFF;
+    }
+
+    /* Fuel Type Badges */
+    .badge-petrol { background: linear-gradient(90deg, #B22222, #F5F6F5); color: #FFFFFF; }
+    .badge-diesel { background: linear-gradient(90deg, #DAA520, #F5F6F5); color: #2C2C2E; }
+    .badge-ev { background: linear-gradient(90deg, #28A745, #F5F6F5); color: #FFFFFF; }
+
+    /* Table Section Headers */
+    .table-section-header { background-color: #F5F6F5; }
+</style>
+
+<div class="container mx-auto px-4 py-12 mb-12 bg-pure-white font-montserrat">
+    <!-- Comparison Header -->
+    <div class="bg-light-gray rounded-2xl shadow-lg mb-6">
+        <div class="p-4 border-b border-metallic-silver">
+            <h3 class="text-2xl font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-balance-scale mr-2 text-crimson-red"></i>
+                Car Comparison
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-lg text-metallic-silver mb-0">
+                Select up to 4 cars to compare their specifications side by side.
+            </p>
+        </div>
     </div>
-    <div class="card-body">
-        <form id="comparisonForm" action="/compare" method="GET">
-            <div class="row">
-                <% for(let i = 1; i <= 4; i++) { %>
-                    <div class="col-md-3 mb-3">
-                        <label for="car<%= i %>" class="form-label">Car <%= i %></label>
-                        <select class="form-select" id="car<%= i %>" name="cars" onchange="this.form.submit()">
+
+    <!-- Car Selection Form -->
+    <div class="bg-light-gray rounded-2xl shadow-lg mb-6">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-car mr-2 text-crimson-red"></i>
+                Select Cars to Compare
+            </h5>
+        </div>
+        <div class="p-6">
+            <form id="comparisonForm" action="/compare" method="GET">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <% for(let i = 1; i <= 4; i++) { %>
+                    <div>
+                        <label for="car<%= i %>" class="block text-sm font-montserrat text-metallic-silver mb-1">Car <%= i %></label>
+                        <select class="w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:outline-none focus:ring-2 ring-crimson-red" id="car<%= i %>" name="cars" onchange="this.form.submit()">
                             <option value="">-- Select Car --</option>
                             <% allCars.forEach(function(car) { %>
-                                <option value="<%= car._id %>" 
-                                        <%= selectedCars.find(sc => sc._id.toString() === car._id.toString()) ? 'selected' : '' %>>
-                                    <%= car.brand %> <%= car.name %>
-                                </option>
+                            <option value="<%= car._id %>" 
+                                    <%= selectedCars.find(sc => sc._id.toString() === car._id.toString()) ? 'selected' : '' %>>
+                                <%= car.brand %> <%= car.name %>
+                            </option>
                             <% }); %>
                         </select>
                     </div>
-                <% } %>
-            </div>
-            
-            <div class="text-center mt-3">
-                <button type="button" class="btn btn-outline-secondary me-2" onclick="clearSelections()">
-                    <i class="fas fa-eraser me-2"></i>
-                    Clear All
-                </button>
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-sync-alt me-2"></i>
-                    Update Comparison
-                </button>
-            </div>
-        </form>
+                    <% } %>
+                </div>
+                <div class="text-center mt-4">
+                    <button type="button" class="btn-premium px-4 py-2 text-sm text-metallic-silver font-montserrat font-semibold rounded-full mr-2" onclick="clearSelections()">
+                        <i class="fas fa-eraser mr-2"></i>
+                        Clear All
+                    </button>
+                    <button type="submit" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        Update Comparison
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
 
-<% if (selectedCars.length > 0) { %>
+    <% if (selectedCars.length > 0) { %>
     <!-- Comparison Results -->
-    <div class="card">
-        <div class="card-header">
-            <h5 class="mb-0">
-                <i class="fas fa-chart-bar me-2"></i>
+    <div class="bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-4 border-b border-metallic-silver">
+            <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                <i class="fas fa-chart-bar mr-2 text-crimson-red"></i>
                 Comparison Results (<%= selectedCars.length %> cars)
             </h5>
         </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table comparison-table mb-0">
+        <div class="p-0">
+            <div class="overflow-x-auto">
+                <table class="w-full">
                     <thead>
-                        <tr>
-                            <th>Specification</th>
+                        <tr class="bg-soft-white">
+                            <th class="p-3 text-left text-sm font-montserrat text-dark-accent">Specification</th>
                             <% selectedCars.forEach(function(car) { %>
-                                <th>
-                                    <div class="text-center">
-                                        <div class="fw-bold"><%= car.brand %></div>
-                                        <div class="small"><%= car.name %></div>
-                                        <div class="badge bg-primary mt-1"><%= car.model %></div>
-                                    </div>
-                                </th>
+                            <th class="p-3 text-center">
+                                <div class="text-sm font-orbitron font-bold text-dark-accent"><%= car.brand %></div>
+                                <div class="text-xs text-metallic-silver"><%= car.name %></div>
+                                <div class="badge-premium px-2 py-1 text-xs rounded-full mt-1"><%= car.model %></div>
+                            </th>
                             <% }); %>
                         </tr>
                     </thead>
                     <tbody>
                         <!-- Basic Information -->
-                        <tr class="table-light">
-                            <td colspan="<%= selectedCars.length + 1 %>" class="fw-bold text-primary">
-                                <i class="fas fa-info-circle me-2"></i>
+                        <tr class="table-section-header">
+                            <td colspan="<%= selectedCars.length + 1 %>" class="p-3 font-montserrat font-bold text-crimson-red">
+                                <i class="fas fa-info-circle mr-2"></i>
                                 Basic Information
                             </td>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Year</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Year</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.year %></td>
+                            <td class="p-3 text-dark-accent"><%= car.year %></td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Fuel Type</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Fuel Type</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td>
-                                    <span class="badge bg-<%= car.fuel_type === 'petrol' ? 'danger' : car.fuel_type === 'diesel' ? 'warning' : 'success' %>">
-                                        <%= car.fuel_type %>
-                                    </span>
-                                </td>
+                            <td class="p-3">
+                                <span class="badge-premium badge-<%= car.fuel_type.toLowerCase() %> px-3 py-1 transition text-xs rounded-lg">
+                                    <%= car.fuel_type %>
+                                </span>
+                            </td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Transmission</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Transmission</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.transmission %></td>
+                            <td class="p-3 text-dark-accent"><%= car.transmission %></td>
                             <% }); %>
                         </tr>
-                        
                         <!-- Pricing -->
-                        <tr class="table-light">
-                            <td colspan="<%= selectedCars.length + 1 %>" class="fw-bold text-success">
-                                <i class="fas fa-rupee-sign me-2"></i>
+                        <tr class="table-section-header">
+                            <td colspan="<%= selectedCars.length + 1 %>" class="p-3 font-montserrat font-bold text-crimson-red">
+                                <i class="fas fa-rupee-sign mr-2"></i>
                                 Pricing
                             </td>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Ex-Showroom Price</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Ex-Showroom Price</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td class="fw-bold text-success">₹<%= car.price.toLocaleString() %></td>
+                            <td class="p-3 font-bold text-crimson-red">₹<%= car.price.toLocaleString() %></td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">On-Road Price</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">On-Road Price</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td class="fw-bold text-success">₹<%= car.on_road_price.toLocaleString() %></td>
+                            <td class="p-3 font-bold text-crimson-red">₹<%= car.on_road_price.toLocaleString() %></td>
                             <% }); %>
                         </tr>
-                        
                         <!-- Performance -->
-                        <tr class="table-light">
-                            <td colspan="<%= selectedCars.length + 1 %>" class="fw-bold text-danger">
-                                <i class="fas fa-tachometer-alt me-2"></i>
+                        <tr class="table-section-header">
+                            <td colspan="<%= selectedCars.length + 1 %>" class="p-3 font-montserrat font-bold text-crimson-red">
+                                <i class="fas fa-tachometer-alt mr-2"></i>
                                 Performance
                             </td>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Power (HP)</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Power (HP)</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td class="fw-bold text-danger"><%= car.power_hp %> HP</td>
+                            <td class="p-3 font-bold text-crimson-red"><%= car.power_hp %> HP</td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Battery Capacity (kWh)</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Battery Capacity (kWh)</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.fuel_type === 'EV' || car.fuel_type === 'ev' || car.fuel_type === 'Ev' ? (car.battery_capacity_kWh ? car.battery_capacity_kWh + ' kWh' : '—') : 'N/A' %></td>
+                            <td class="p-3 text-dark-accent">
+                                <%= car.fuel_type.toLowerCase() === 'ev' ? (car.battery_capacity_kWh ? car.battery_capacity_kWh + ' kWh' : '—') : 'N/A' %>
+                            </td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Range (km)</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Range (km)</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.fuel_type === 'EV' || car.fuel_type === 'ev' || car.fuel_type === 'Ev' ? (car.range_km ? car.range_km + ' km' : '—') : 'N/A' %></td>
+                            <td class="p-3 text-dark-accent">
+                                <%= car.fuel_type.toLowerCase() === 'ev' ? (car.range_km ? car.range_km + ' km' : '—') : 'N/A' %>
+                            </td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Engine (CC)</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Engine (CC)</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.engine_cc ? car.engine_cc + ' cc' : 'N/A' %></td>
+                            <td class="p-3 text-dark-accent"><%= car.engine_cc ? car.engine_cc + ' cc' : 'N/A' %></td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Mileage (kmpl)</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Mileage (kmpl)</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.mileage_kmpl ? car.mileage_kmpl + ' kmpl' : 'N/A' %></td>
+                            <td class="p-3 text-dark-accent"><%= car.mileage_kmpl ? car.mileage_kmpl + ' kmpl' : 'N/A' %></td>
                             <% }); %>
                         </tr>
-                        
                         <!-- Dimensions & Capacity -->
-                        <tr class="table-light">
-                            <td colspan="<%= selectedCars.length + 1 %>" class="fw-bold text-info">
-                                <i class="fas fa-ruler-combined me-2"></i>
+                        <tr class="table-section-header">
+                            <td colspan="<%= selectedCars.length + 1 %>" class="p-3 font-montserrat font-bold text-crimson-red">
+                                <i class="fas fa-ruler-combined mr-2"></i>
                                 Dimensions & Capacity
                             </td>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Seating Capacity</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Seating Capacity</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.seating_capacity %> persons</td>
+                            <td class="p-3 text-dark-accent"><%= car.seating_capacity %> persons</td>
                             <% }); %>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Tyre Size</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Tyre Size</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td><%= car.tyre_size || '—' %></td>
+                            <td class="p-3 text-dark-accent"><%= car.tyre_size || '—' %></td>
                             <% }); %>
                         </tr>
-                        
                         <!-- Description -->
-                        <tr class="table-light">
-                            <td colspan="<%= selectedCars.length + 1 %>" class="fw-bold text-secondary">
-                                <i class="fas fa-align-left me-2"></i>
+                        <tr class="table-section-header">
+                            <td colspan="<%= selectedCars.length + 1 %>" class="p-3 font-montserrat font-bold text-crimson-red">
+                                <i class="fas fa-align-left mr-2"></i>
                                 Description
                             </td>
                         </tr>
                         <tr>
-                            <td class="fw-bold">Description</td>
+                            <td class="p-3 font-montserrat font-bold text-dark-accent">Description</td>
                             <% selectedCars.forEach(function(car) { %>
-                                <td class="small">
-                                    <%= car.description || 'No description available' %>
-                                </td>
+                            <td class="p-3 text-sm text-metallic-silver">
+                                <%= car.description || 'No description available' %>
+                            </td>
                             <% }); %>
                         </tr>
                     </tbody>
@@ -213,33 +307,34 @@
     
     <!-- Action Buttons -->
     <div class="text-center mt-4">
-        <a href="/dashboard" class="btn btn-outline-primary me-2">
-            <i class="fas fa-arrow-left me-2"></i>
+        <a href="/dashboard" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full mr-2">
+            <i class="fas fa-arrow-left mr-2"></i>
             Back to Dashboard
         </a>
-        <button class="btn btn-outline-secondary me-2" onclick="clearSelections()">
-            <i class="fas fa-eraser me-2"></i>
+        <button class="btn-premium px-4 py-2 text-sm text-metallic-silver font-montserrat font-semibold rounded-full mr-2" onclick="clearSelections()">
+            <i class="fas fa-eraser mr-2"></i>
             Clear Selection
         </button>
-        <button class="btn btn-success" onclick="window.print()">
-            <i class="fas fa-print me-2"></i>
+        <button class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white" onclick="window.print()">
+            <i class="fas fa-print mr-2"></i>
             Print Comparison
         </button>
     </div>
-<% } else { %>
+    <% } else { %>
     <!-- No Cars Selected -->
-    <div class="card">
-        <div class="card-body text-center py-5">
-            <i class="fas fa-balance-scale fa-4x text-muted mb-3"></i>
-            <h5 class="text-muted">No Cars Selected</h5>
-            <p class="text-muted">Please select cars from the dropdowns above to start comparing.</p>
-            <a href="/cars" class="btn btn-primary">
-                <i class="fas fa-car me-2"></i>
+    <div class="bg-light-gray rounded-2xl shadow-lg">
+        <div class="p-6 text-center">
+            <i class="fas fa-balance-scale fa-4x text-metallic-silver mb-3"></i>
+            <h5 class="text-xl font-orbitron text-dark-accent">No Cars Selected</h5>
+            <p class="text-metallic-silver">Please select cars from the dropdowns above to start comparing.</p>
+            <a href="/cars" class="btn-premium inline-flex items-center px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full">
+                <i class="fas fa-car mr-2"></i>
                 Browse Cars
             </a>
         </div>
     </div>
-<% } %>
+    <% } %>
+</div>
 
 <script>
 function clearSelections() {

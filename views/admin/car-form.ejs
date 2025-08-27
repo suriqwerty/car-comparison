@@ -1,139 +1,222 @@
-<!-- Admin CSS includes (Bootstrap only) -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/css/admin.css">
-
 <%- include('../partials/header') %>
 
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1>
-                <i class="fas fa-<%= typeof editCar !== 'undefined' ? 'edit' : 'plus' %>"></i> 
-                <%= typeof editCar !== 'undefined' ? 'Edit Car' : 'Add New Car' %>
-            </h1>
-            <a href="/admin/cars" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left"></i> Back to Cars
-            </a>
-        </div>
-    </div>
-</div>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
 
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0">
-                    <i class="fas fa-car"></i> 
+<style>
+    .bg-pure-white { background-color: #FFFFFF; }
+    .bg-light-gray { background-color: #F5F6F5; }
+    .bg-metallic-silver { background-color: #D1D3D4; }
+    .bg-crimson-red { background-color: #B22222; }
+    .bg-dark-accent { background-color: #2C2C2E; }
+    .bg-soft-white { background-color: #FAFAFA; }
+
+    .text-pure-white { color: #FFFFFF; }
+    .text-light-gray { color: #F5F6F5; }
+    .text-metallic-silver { color: #666666; }
+    .text-crimson-red { color: #B22222; }
+    .text-dark-accent { color: #2C2C2E; }
+    .text-soft-white { color: #FAFAFA; }
+
+    .border-pure-white { border-color: #FFFFFF; }
+    .border-light-gray { border-color: #F5F6F5; }
+    .border-metallic-silver { border-color: #D1D3D4; }
+    .border-crimson-red { border-color: #B22222; }
+    .border-dark-accent { border-color: #2C2C2E; }
+    .border-soft-white { border-color: #FAFAFA; }
+
+    .ring-crimson-red { --tw-ring-color: #B22222; }
+
+    /* Custom Fonts */
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    /* Gradient Backgrounds */
+    .bg-gradient-white-red { background: linear-gradient(to bottom right, #F5F6F5, #8b8b8b); }
+    .bg-gradient-white-silver { background: linear-gradient(to bottom right, #F5F6F5, #D1D3D4); }
+    .bg-gradient-red-white { background: linear-gradient(to right, #e1e1e1, #ffffff); }
+    .bg-gradient-white-dark { background: linear-gradient(to right, #FFFFFF, #e1e1e1); }
+
+    /* Button Hover Effect with Apple-like Subtle Shine */
+    .btn-premium {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #FFFFFF, #F5F6F5);
+        border: 1px solid #D1D3D4;
+        transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(209, 211, 212, 0.3), transparent);
+        transition: left 0.3s ease;
+    }
+    .btn-premium:hover::before {
+        left: 100%;
+    }
+    .btn-premium:hover {
+        background: linear-gradient(90deg, #F5F6F5, #FFFFFF);
+    }
+
+    /* Card Hover Effect with Subtle Lift and Glow */
+    .car-card, .info-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .car-card:hover, .info-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(178, 34, 34, 0.1);
+    }
+
+    /* Input Focus Effect */
+    .input-premium:focus, .select-premium:focus {
+        outline: none;
+        border-color: #B22222;
+        box-shadow: 0 0 0 3px rgba(178, 34, 34, 0.2);
+    }
+
+    /* Badge Styling */
+    .badge-premium {
+        background: linear-gradient(90deg, #D1D3D4, #F5F6F5);
+        color: #2C2C2E;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+    }
+    .badge-premium:hover {
+        background: linear-gradient(90deg, #B22222, #F5F6F5);
+        color: #FFFFFF;
+    }
+
+    /* Fuel Type Badges */
+    .badge-petrol { background: linear-gradient(90deg, #B22222, #F5F6F5); color: #FFFFFF; }
+    .badge-diesel { background: linear-gradient(90deg, #DAA520, #F5F6F5); color: #2C2C2E; }
+    .badge-ev { background: linear-gradient(90deg, #28A745, #F5F6F5); color: #FFFFFF; }
+    .badge-hybrid { background: linear-gradient(90deg, #4682B4, #F5F6F5); color: #FFFFFF; }
+    .badge-cng { background: linear-gradient(90deg, #6B7280, #F5F6F5); color: #FFFFFF; }
+</style>
+
+<div class="container mx-auto px-4 py-12 bg-pure-white font-montserrat">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-orbitron font-bold text-dark-accent">
+            <i class="fas fa-<%= typeof editCar !== 'undefined' ? 'edit' : 'plus' %> mr-2 text-crimson-red"></i> 
+            <%= typeof editCar !== 'undefined' ? 'Edit Car' : 'Add New Car' %>
+        </h1>
+        <a href="/admin/cars" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Cars
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Car Form -->
+        <div class="car-card bg-light-gray rounded-2xl shadow-lg md:col-span-2">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-car mr-2 text-crimson-red"></i> 
                     <%= typeof editCar !== 'undefined' ? 'Edit Car Information' : 'Car Information' %>
                 </h5>
             </div>
-            <div class="card-body">
+            <div class="p-6">
                 <form action="<%= typeof editCar !== 'undefined' ? `/admin/cars/${editCar.id}?_method=PUT` : '/admin/cars' %>" 
                       method="POST" id="carForm">
                     
                     <!-- Basic Information -->
-                    <h6 class="text-primary mb-3"><i class="fas fa-info-circle"></i> Basic Information</h6>
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="brand" class="form-label">Brand <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="brand" name="brand" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.brand : '' %>" 
-                                   required>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3">
+                        <i class="fas fa-info-circle mr-2"></i> Basic Information
+                    </h6>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="mb-4">
+                            <label for="brand" class="block text-sm text-dark-accent mb-1">Brand <span class="text-crimson-red">*</span></label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="brand" name="brand" value="<%= typeof editCar !== 'undefined' ? editCar.brand : '' %>" required>
                         </div>
-                        
-                        <div class="col-md-4 mb-3">
-                            <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="name" name="name" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.name : '' %>" 
-                                   required>
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm text-dark-accent mb-1">Name <span class="text-crimson-red">*</span></label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="name" name="name" value="<%= typeof editCar !== 'undefined' ? editCar.name : '' %>" required>
                         </div>
-                        
-                        <div class="col-md-4 mb-3">
-                            <label for="model" class="form-label">Model <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="model" name="model" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.model : '' %>" 
-                                   required>
+                        <div class="mb-4">
+                            <label for="model" class="block text-sm text-dark-accent mb-1">Model <span class="text-crimson-red">*</span></label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="model" name="model" value="<%= typeof editCar !== 'undefined' ? editCar.model : '' %>" required>
                         </div>
                     </div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="year" class="form-label">Year <span class="text-danger">*</span></label>
-                            <select class="form-select" id="year" name="year" required>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="year" class="block text-sm text-dark-accent mb-1">Year <span class="text-crimson-red">*</span></label>
+                            <select class="select-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                    id="year" name="year" required>
                                 <option value="">Select Year</option>
                                 <% for(let i = new Date().getFullYear(); i >= 2010; i--) { %>
-                                <option value="<%= i %>" 
-                                        <%= typeof editCar !== 'undefined' && editCar.year == i ? 'selected' : '' %>>
-                                    <%= i %>
-                                </option>
+                                <option value="<%= i %>" <%= typeof editCar !== 'undefined' && editCar.year == i ? 'selected' : '' %>><%= i %></option>
                                 <% } %>
                             </select>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="seating_capacity" class="form-label">Seating Capacity <span class="text-danger">*</span></label>
-                            <select class="form-select" id="seating_capacity" name="seating_capacity" required>
+                        <div class="mb-4">
+                            <label for="seating_capacity" class="block text-sm text-dark-accent mb-1">Seating Capacity <span class="text-crimson-red">*</span></label>
+                            <select class="select-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                    id="seating_capacity" name="seating_capacity" required>
                                 <option value="">Select Capacity</option>
                                 <% for(let i = 2; i <= 8; i++) { %>
-                                <option value="<%= i %>" 
-                                        <%= typeof editCar !== 'undefined' && editCar.seating_capacity == i ? 'selected' : '' %>>
-                                    <%= i %> persons
-                                </option>
+                                <option value="<%= i %>" <%= typeof editCar !== 'undefined' && editCar.seating_capacity == i ? 'selected' : '' %>><%= i %> persons</option>
                                 <% } %>
                             </select>
                         </div>
                     </div>
-                    
+
                     <!-- Pricing -->
-                    <h6 class="text-primary mb-3 mt-4"><i class="fas fa-tag"></i> Pricing</h6>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="price" class="form-label">Ex-Showroom Price (₹) <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" id="price" name="price" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.price : '' %>" 
-                                   min="0" step="0.01" required>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3 mt-4">
+                        <i class="fas fa-tag mr-2"></i> Pricing
+                    </h6>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="price" class="block text-sm text-dark-accent mb-1">Ex-Showroom Price (₹) <span class="text-crimson-red">*</span></label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="price" name="price" value="<%= typeof editCar !== 'undefined' ? editCar.price : '' %>" min="0" step="0.01" required>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="on_road_price" class="form-label">On Road Price (₹) <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" id="on_road_price" name="on_road_price" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.on_road_price : '' %>" 
-                                   min="0" step="0.01" required>
+                        <div class="mb-4">
+                            <label for="on_road_price" class="block text-sm text-dark-accent mb-1">On Road Price (₹) <span class="text-crimson-red">*</span></label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="on_road_price" name="on_road_price" value="<%= typeof editCar !== 'undefined' ? editCar.on_road_price : '' %>" min="0" step="0.01" required>
                         </div>
                     </div>
-                    
+
                     <!-- Performance -->
-                    <h6 class="text-primary mb-3 mt-4"><i class="fas fa-tachometer-alt"></i> Performance</h6>
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="power_hp" class="form-label">Power (HP) <span class="text-danger">*</span></label>
-                            <input type="number" class="form-control" id="power_hp" name="power_hp" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.power_hp : '' %>" 
-                                   min="0" required>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3 mt-4">
+                        <i class="fas fa-tachometer-alt mr-2"></i> Performance
+                    </h6>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="mb-4">
+                            <label for="power_hp" class="block text-sm text-dark-accent mb-1">Power (HP) <span class="text-crimson-red">*</span></label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="power_hp" name="power_hp" value="<%= typeof editCar !== 'undefined' ? editCar.power_hp : '' %>" min="0" required>
                         </div>
-                        
-                        <div class="col-md-4 mb-3">
-                            <label for="engine_cc" class="form-label">Engine (CC)</label>
-                            <input type="number" class="form-control" id="engine_cc" name="engine_cc" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.engine_cc : '' %>" 
-                                   min="0">
+                        <div class="mb-4">
+                            <label for="engine_cc" class="block text-sm text-dark-accent mb-1">Engine (CC)</label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="engine_cc" name="engine_cc" value="<%= typeof editCar !== 'undefined' ? editCar.engine_cc : '' %>" min="0">
                         </div>
-                        
-                        <div class="col-md-4 mb-3">
-                            <label for="mileage_kmpl" class="form-label">Mileage (kmpl)</label>
-                            <input type="number" class="form-control" id="mileage_kmpl" name="mileage_kmpl" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.mileage_kmpl : '' %>" 
-                                   min="0" step="0.1">
+                        <div class="mb-4">
+                            <label for="mileage_kmpl" class="block text-sm text-dark-accent mb-1">Mileage (kmpl)</label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="mileage_kmpl" name="mileage_kmpl" value="<%= typeof editCar !== 'undefined' ? editCar.mileage_kmpl : '' %>" min="0" step="0.1">
                         </div>
                     </div>
-                    
+
                     <!-- Technical Specifications -->
-                    <h6 class="text-primary mb-3 mt-4"><i class="fas fa-cogs"></i> Technical Specifications</h6>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="fuel_type" class="form-label">Fuel Type <span class="text-danger">*</span></label>
-                            <select class="form-select" id="fuel_type" name="fuel_type" required>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3 mt-4">
+                        <i class="fas fa-cogs mr-2"></i> Technical Specifications
+                    </h6>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="fuel_type" class="block text-sm text-dark-accent mb-1">Fuel Type <span class="text-crimson-red">*</span></label>
+                            <select class="select-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                    id="fuel_type" name="fuel_type" required>
                                 <option value="">Select Fuel Type</option>
                                 <option value="Petrol" <%= typeof editCar !== 'undefined' && editCar.fuel_type === 'Petrol' ? 'selected' : '' %>>Petrol</option>
                                 <option value="Diesel" <%= typeof editCar !== 'undefined' && editCar.fuel_type === 'Diesel' ? 'selected' : '' %>>Diesel</option>
@@ -142,10 +225,10 @@
                                 <option value="CNG" <%= typeof editCar !== 'undefined' && editCar.fuel_type === 'CNG' ? 'selected' : '' %>>CNG</option>
                             </select>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="transmission" class="form-label">Transmission <span class="text-danger">*</span></label>
-                            <select class="form-select" id="transmission" name="transmission" required>
+                        <div class="mb-4">
+                            <label for="transmission" class="block text-sm text-dark-accent mb-1">Transmission <span class="text-crimson-red">*</span></label>
+                            <select class="select-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                    id="transmission" name="transmission" required>
                                 <option value="">Select Transmission</option>
                                 <option value="Manual" <%= typeof editCar !== 'undefined' && editCar.transmission === 'Manual' ? 'selected' : '' %>>Manual</option>
                                 <option value="Automatic" <%= typeof editCar !== 'undefined' && editCar.transmission === 'Automatic' ? 'selected' : '' %>>Automatic</option>
@@ -155,108 +238,106 @@
                         </div>
                     </div>
 
-                    <!-- EV Specifications (optional, for EVs) -->
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="battery_capacity_kWh" class="form-label">Battery Capacity (kWh)</label>
-                            <input type="number" class="form-control" id="battery_capacity_kWh" name="battery_capacity_kWh" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.battery_capacity_kWh || '' : '' %>" 
-                                   min="0" step="0.1">
-                            <div class="form-text">For EVs: e.g., 30.2</div>
+                    <!-- EV Specifications -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="mb-4">
+                            <label for="battery_capacity_kWh" class="block text-sm text-dark-accent mb-1">Battery Capacity (kWh)</label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="battery_capacity_kWh" name="battery_capacity_kWh" value="<%= typeof editCar !== 'undefined' ? editCar.battery_capacity_kWh || '' : '' %>" min="0" step="0.1">
+                            <div class="text-xs text-metallic-silver mt-1">For EVs: e.g., 30.2</div>
                         </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="range_km" class="form-label">Range (km)</label>
-                            <input type="number" class="form-control" id="range_km" name="range_km" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.range_km || '' : '' %>" 
-                                   min="0" step="1">
-                            <div class="form-text">Claimed/ARAI range</div>
+                        <div class="mb-4">
+                            <label for="range_km" class="block text-sm text-dark-accent mb-1">Range (km)</label>
+                            <input type="number" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="range_km" name="range_km" value="<%= typeof editCar !== 'undefined' ? editCar.range_km || '' : '' %>" min="0" step="1">
+                            <div class="text-xs text-metallic-silver mt-1">Claimed/ARAI range</div>
                         </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="tyre_size" class="form-label">Tyre Size</label>
-                            <input type="text" class="form-control" id="tyre_size" name="tyre_size" 
-                                   placeholder="e.g., 215/60 R16"
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.tyre_size || '' : '' %>">
+                        <div class="mb-4">
+                            <label for="tyre_size" class="block text-sm text-dark-accent mb-1">Tyre Size</label>
+                            <input type="text" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="tyre_size" name="tyre_size" placeholder="e.g., 215/60 R16" value="<%= typeof editCar !== 'undefined' ? editCar.tyre_size || '' : '' %>">
                         </div>
                     </div>
-                    
+
                     <!-- Additional Details -->
-                    <h6 class="text-primary mb-3 mt-4"><i class="fas fa-plus-circle"></i> Additional Details</h6>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="image_url" class="form-label">Image URL</label>
-                            <input type="url" class="form-control" id="image_url" name="image_url" 
-                                   value="<%= typeof editCar !== 'undefined' ? editCar.image_url || '' : '' %>" 
-                                   placeholder="https://example.com/car-image.jpg">
-                            <div class="form-text">Optional: URL to car image</div>
+                    <h6 class="text-lg font-montserrat font-bold text-crimson-red mb-3 mt-4">
+                        <i class="fas fa-plus-circle mr-2"></i> Additional Details
+                    </h6>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="mb-4">
+                            <label for="image_url" class="block text-sm text-dark-accent mb-1">Image URL</label>
+                            <input type="url" class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                   id="image_url" name="image_url" value="<%= typeof editCar !== 'undefined' ? editCar.image_url || '' : '' %>" placeholder="https://example.com/car-image.jpg">
+                            <div class="text-xs text-metallic-silver mt-1">Optional: URL to car image</div>
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description" rows="3" 
-                                      placeholder="Enter car description..."><%= typeof editCar !== 'undefined' ? editCar.description || '' : '' %></textarea>
-                            <div class="form-text">Optional: Brief description of the car</div>
+                        <div class="mb-4">
+                            <label for="description" class="block text-sm text-dark-accent mb-1">Description</label>
+                            <textarea class="input-premium w-full p-3 rounded-lg bg-soft-white text-dark-accent border border-metallic-silver focus:ring-2 ring-crimson-red" 
+                                      id="description" name="description" rows="3" placeholder="Enter car description..."><%= typeof editCar !== 'undefined' ? editCar.description || '' : '' %></textarea>
+                            <div class="text-xs text-metallic-silver mt-1">Optional: Brief description of the car</div>
                         </div>
                     </div>
-                    
-                    <hr>
-                    
-                    <div class="d-flex justify-content-between">
-                        <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
-                            <i class="fas fa-times"></i> Cancel
+
+                    <hr class="border-metallic-silver my-4">
+
+                    <div class="flex justify-between">
+                        <button type="button" class="btn-premium px-4 py-2 text-sm text-crimson-red font-montserrat font-semibold rounded-full" onclick="history.back()">
+                            <i class="fas fa-times mr-2"></i> Cancel
                         </button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-<%= typeof editCar !== 'undefined' ? 'save' : 'plus' %>"></i> 
+                        <button type="submit" class="btn-premium px-4 py-2 text-sm text-dark-accent font-montserrat font-semibold rounded-full bg-gradient-red-white">
+                            <i class="fas fa-<%= typeof editCar !== 'undefined' ? 'save' : 'plus' %> mr-2"></i> 
                             <%= typeof editCar !== 'undefined' ? 'Update Car' : 'Add Car' %>
                         </button>
                     </div>
                 </form>
             </div>
         </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Information</h5>
+
+        <!-- Information Sidebar -->
+        <div class="info-card bg-light-gray rounded-2xl shadow-lg">
+            <div class="p-4 border-b border-metallic-silver">
+                <h5 class="text-lg font-orbitron font-bold text-dark-accent mb-0">
+                    <i class="fas fa-info-circle mr-2 text-crimson-red"></i> Information
+                </h5>
             </div>
-            <div class="card-body">
-                <h6>Required Fields</h6>
-                <ul class="list-unstyled">
-                    <li><span class="text-danger">*</span> - Must be filled</li>
-                    <li>All basic car information</li>
-                    <li>Pricing details</li>
-                    <li>Performance specifications</li>
-                    <li>Technical details</li>
+            <div class="p-6">
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Required Fields</h6>
+                <ul class="list-none text-metallic-silver text-sm">
+                    <li class="mb-2"><span class="text-crimson-red">*</span> - Must be filled</li>
+                    <li class="mb-2">All basic car information</li>
+                    <li class="mb-2">Pricing details</li>
+                    <li class="mb-2">Performance specifications</li>
+                    <li class="mb-2">Technical details</li>
                 </ul>
-                
-                <hr>
-                
-                <h6>Fuel Types</h6>
-                <ul class="list-unstyled">
-                    <li><span class="badge bg-primary">Petrol</span> - Traditional fuel</li>
-                    <li><span class="badge bg-info">Diesel</span> - Higher efficiency</li>
-                    <li><span class="badge bg-warning">EV</span> - Electric vehicle</li>
-                    <li><span class="badge bg-success">Hybrid</span> - Combined power</li>
-                    <li><span class="badge bg-secondary">CNG</span> - Compressed natural gas</li>
+
+                <hr class="border-metallic-silver my-4">
+
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Fuel Types</h6>
+                <ul class="list-none text-metallic-silver text-sm">
+                    <li class="mb-2"><span class="badge-premium badge-petrol px-2 py-1 text-xs rounded-full mr-1">Petrol</span> - Traditional fuel</li>
+                    <li class="mb-2"><span class="badge-premium badge-diesel px-2 py-1 text-xs rounded-full mr-1">Diesel</span> - Higher efficiency</li>
+                    <li class="mb-2"><span class="badge-premium badge-ev px-2 py-1 text-xs rounded-full mr-1">EV</span> - Electric vehicle</li>
+                    <li class="mb-2"><span class="badge-premium badge-hybrid px-2 py-1 text-xs rounded-full mr-1">Hybrid</span> - Combined power</li>
+                    <li class="mb-2"><span class="badge-premium badge-cng px-2 py-1 text-xs rounded-full mr-1">CNG</span> - Compressed natural gas</li>
                 </ul>
-                
-                <hr>
-                
-                <h6>Transmission Types</h6>
-                <ul class="list-unstyled">
-                    <li><strong>Manual:</strong> Traditional gear shifting</li>
-                    <li><strong>Automatic:</strong> Easy driving experience</li>
-                    <li><strong>CVT:</strong> Continuously variable</li>
-                    <li><strong>DCT:</strong> Dual-clutch technology</li>
+
+                <hr class="border-metallic-silver my-4">
+
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Transmission Types</h6>
+                <ul class="list-none text-metallic-silver text-sm">
+                    <li class="mb-2"><strong>Manual:</strong> Traditional gear shifting</li>
+                    <li class="mb-2"><strong>Automatic:</strong> Easy driving experience</li>
+                    <li class="mb-2"><strong>CVT:</strong> Continuously variable</li>
+                    <li class="mb-2"><strong>DCT:</strong> Dual-clutch technology</li>
                 </ul>
-                
-                <hr>
-                
-                <h6>Tips</h6>
-                <div class="alert alert-info">
-                    <small>
-                        <i class="fas fa-lightbulb"></i>
-                        <strong>Pro Tips:</strong><br>
+
+                <hr class="border-metallic-silver my-4">
+
+                <h6 class="text-sm font-montserrat font-bold text-dark-accent mb-2">Tips</h6>
+                <div class="bg-soft-white rounded-lg p-3">
+                    <small class="text-metallic-silver">
+                        <i class="fas fa-lightbulb mr-1 text-crimson-red"></i>
+                        <strong class="text-dark-accent">Pro Tips:</strong><br>
                         • Use high-quality images for better presentation<br>
                         • Accurate specifications help users make better decisions<br>
                         • Regular updates keep information current
